@@ -11,12 +11,16 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.bervictus.hearthru.ml.AcousticFingerprintExtractor
 import com.bervictus.hearthru.model.AlertEvent
+import com.bervictus.hearthru.model.AlertUrgency
 import com.bervictus.hearthru.model.AppSettings
 import com.bervictus.hearthru.model.CategorySensitivityBias
+import com.bervictus.hearthru.model.CustomSoundProfile
 import com.bervictus.hearthru.model.EnvironmentProfile
 import com.bervictus.hearthru.model.MediaAlertBehavior
 import com.bervictus.hearthru.model.PassThroughGain
+import com.bervictus.hearthru.model.PassThroughMode
 import com.bervictus.hearthru.model.SoundCategory
 import com.bervictus.hearthru.model.ThemeMode
 import com.bervictus.hearthru.model.defaultMediaBehavior
@@ -51,6 +55,9 @@ class SettingsRepository(private val context: Context) {
         val USE_DYNAMIC_COLOR = booleanPreferencesKey("use_dynamic_color")
         val AUTO_PASS_THROUGH = booleanPreferencesKey("auto_pass_through")
         val PASS_THROUGH_GAIN = stringPreferencesKey("pass_through_gain")
+        val PASS_THROUGH_MODE = stringPreferencesKey("pass_through_mode")
+        val FALSE_ALARM_FILTER_ENABLED = booleanPreferencesKey("false_alarm_filter_enabled")
+        val CUSTOM_SOUNDS_JSON = stringPreferencesKey("custom_sounds_json")
         val ONBOARDING_COMPLETED = booleanPreferencesKey("onboarding_completed")
         val CATEGORY_BIASES_JSON = stringPreferencesKey("category_biases_json")
         val QUIET_HOURS_ENABLED = booleanPreferencesKey("quiet_hours_enabled")
@@ -113,6 +120,11 @@ class SettingsRepository(private val context: Context) {
             passThroughGain = prefs[Keys.PASS_THROUGH_GAIN]?.let { raw ->
                 runCatching { PassThroughGain.valueOf(raw) }.getOrNull()
             } ?: PassThroughGain.CLEAR,
+            passThroughMode = prefs[Keys.PASS_THROUGH_MODE]?.let { raw ->
+                runCatching { PassThroughMode.valueOf(raw) }.getOrNull()
+            } ?: PassThroughMode.NATURAL,
+            falseAlarmFilterEnabled = prefs[Keys.FALSE_ALARM_FILTER_ENABLED] ?: true,
+            customSounds = decodeCustomSounds(prefs[Keys.CUSTOM_SOUNDS_JSON]),
             onboardingCompleted = prefs[Keys.ONBOARDING_COMPLETED] ?: false,
             categoryBiases = decodeCategoryBiases(prefs[Keys.CATEGORY_BIASES_JSON]),
             quietHoursEnabled = prefs[Keys.QUIET_HOURS_ENABLED] ?: false,
@@ -254,6 +266,95 @@ class SettingsRepository(private val context: Context) {
         }
     }
 
+    suspend fun setPassThroughMode(mode: PassThroughMode) {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.PASS_THROUGH_MODE] = mode.name
+        }
+    }
+
+    suspend fun setFalseAlarmFilterEnabled(enabled: Boolean) {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.FALSE_ALARM_FILTER_ENABLED] = enabled
+        }
+    }
+
+    suspend fun addCustomSound(profile: CustomSoundProfile) {
+        context.dataStore.edit { prefs ->
+            val current = decodeCustomSounds(prefs[Keys.CUSTOM_SOUNDS_JSON]).toMutableList()
+            current.removeAll { it.id == profile.id }
+            current.add(0, profile)
+            prefs[Keys.CUSTOM_SOUNDS_JSON] = encodeCustomSounds(current.take(MAX_CUSTOM_SOUNDS))
+        }
+    }
+
+    suspend fun toggleCustomSound(id: String, enabled: Boolean) {
+        context.dataStore.edit { prefs ->
+            val updated = decodeCustomSounds(prefs[Keys.CUSTOM_SOUNDS_JSON]).map { sound ->
+                if (sound.id == id) sound.copy(enabled = enabled) else sound
+            }
+            if (updated.isEmpty()) {
+                prefs.remove(Keys.CUSTOM_SOUNDS_JSON)
+            } else {
+                prefs[Keys.CUSTOM_SOUNDS_JSON] = encodeCustomSounds(updated)
+            }
+        }
+    }
+
+    suspend fun deleteCustomSound(id: String) {
+        context.dataStore.edit { prefs ->
+            val updated = decodeCustomSounds(prefs[Keys.CUSTOM_SOUNDS_JSON]).filterNot { it.id == id }
+            if (updated.isEmpty()) {
+                prefs.remove(Keys.CUSTOM_SOUNDS_JSON)
+            } else {
+                prefs[Keys.CUSTOM_SOUNDS_JSON] = encodeCustomSounds(updated)
+            }
+        }
+    }
+
+    suspend fun markAlertFalseAlarm(alertId: String) {
+        context.dataStore.edit { prefs ->
+            val history = decodeHistory(prefs[Keys.ALERT_HISTORY_JSON])
+            val target = history.firstOrNull { it.id == alertId } ?: return@edit
+            if (target.isFalseAlarm || target.isTest) return@edit
+
+            val updatedHistory = history.map { item ->
+                if (item.id == alertId) item.copy(isFalseAlarm = true) else item
+            }
+            prefs[Keys.ALERT_HISTORY_JSON] = encodeHistory(updatedHistory)
+
+            val customId = target.customSoundId
+            if (!customId.isNullOrBlank()) {
+                val updatedSounds = decodeCustomSounds(prefs[Keys.CUSTOM_SOUNDS_JSON]).map { sound ->
+                    if (sound.id == customId) {
+                        sound.copy(matchThreshold = (sound.matchThreshold + 0.04f).coerceIn(0.70f, 0.94f))
+                    } else {
+                        sound
+                    }
+                }
+                if (updatedSounds.isNotEmpty()) {
+                    prefs[Keys.CUSTOM_SOUNDS_JSON] = encodeCustomSounds(updatedSounds)
+                }
+            } else {
+                val biases = decodeCategoryBiases(prefs[Keys.CATEGORY_BIASES_JSON]).toMutableMap()
+                val nextBias = when (biases[target.category] ?: CategorySensitivityBias.NORMAL) {
+                    CategorySensitivityBias.SENSITIVE -> CategorySensitivityBias.NORMAL
+                    CategorySensitivityBias.NORMAL -> CategorySensitivityBias.STRICT
+                    CategorySensitivityBias.STRICT -> CategorySensitivityBias.STRICT
+                }
+                if (nextBias == CategorySensitivityBias.NORMAL) {
+                    biases.remove(target.category)
+                } else {
+                    biases[target.category] = nextBias
+                }
+                if (biases.isEmpty()) {
+                    prefs.remove(Keys.CATEGORY_BIASES_JSON)
+                } else {
+                    prefs[Keys.CATEGORY_BIASES_JSON] = encodeCategoryBiases(biases)
+                }
+            }
+        }
+    }
+
     suspend fun setOnboardingCompleted(completed: Boolean) {
         context.dataStore.edit { prefs ->
             prefs[Keys.ONBOARDING_COMPLETED] = completed
@@ -337,6 +438,16 @@ class SettingsRepository(private val context: Context) {
                 .put("confidence", item.confidence.toDouble())
                 .put("timestampMs", item.timestampMs)
                 .put("isTest", item.isTest)
+                .put("isFalseAlarm", item.isFalseAlarm)
+            if (!item.customSoundId.isNullOrBlank()) {
+                obj.put("customSoundId", item.customSoundId)
+            }
+            if (!item.customSoundName.isNullOrBlank()) {
+                obj.put("customSoundName", item.customSoundName)
+            }
+            if (item.customUrgency != null) {
+                obj.put("customUrgency", item.customUrgency.name)
+            }
             array.put(obj)
         }
         return array.toString()
@@ -361,6 +472,11 @@ class SettingsRepository(private val context: Context) {
                     } else {
                         0f
                     }
+                    val customId = obj.optString("customSoundId").takeIf { it.isNotBlank() }
+                    val customName = obj.optString("customSoundName").takeIf { it.isNotBlank() }
+                    val customUrgency = obj.optString("customUrgency")
+                        .takeIf { it.isNotBlank() }
+                        ?.let { runCatching { AlertUrgency.valueOf(it) }.getOrNull() }
                     add(
                         AlertEvent(
                             id = safeId,
@@ -368,7 +484,72 @@ class SettingsRepository(private val context: Context) {
                             matchedLabel = obj.optString("matchedLabel"),
                             confidence = safeConfidence,
                             timestampMs = timestampMs,
-                            isTest = obj.optBoolean("isTest", false)
+                            isTest = obj.optBoolean("isTest", false),
+                            isFalseAlarm = obj.optBoolean("isFalseAlarm", false),
+                            customSoundId = customId,
+                            customSoundName = customName,
+                            customUrgency = customUrgency
+                        )
+                    )
+                }
+            }
+        }.getOrDefault(emptyList())
+    }
+
+    private fun encodeCustomSounds(items: List<CustomSoundProfile>): String {
+        val array = JSONArray()
+        for (item in items) {
+            val fpArray = JSONArray()
+            item.fingerprint.forEach { v ->
+                fpArray.put(if (v.isFinite()) v.toDouble() else 0.0)
+            }
+            val obj = JSONObject()
+                .put("id", item.id)
+                .put("name", item.name.take(40))
+                .put("urgency", item.urgency.name)
+                .put("fingerprint", fpArray)
+                .put("minRmsDb", item.minRmsDb.toDouble())
+                .put("matchThreshold", item.matchThreshold.toDouble())
+                .put("enabled", item.enabled)
+                .put("createdAtMs", item.createdAtMs)
+            array.put(obj)
+        }
+        return array.toString()
+    }
+
+    private fun decodeCustomSounds(raw: String?): List<CustomSoundProfile> {
+        if (raw.isNullOrBlank()) return emptyList()
+        return runCatching {
+            val array = JSONArray(raw)
+            buildList {
+                for (i in 0 until minOf(array.length(), MAX_CUSTOM_SOUNDS)) {
+                    val obj = array.optJSONObject(i) ?: continue
+                    val id = obj.optString("id").trim()
+                    val name = obj.optString("name").trim()
+                    if (id.isEmpty() || name.isEmpty()) continue
+                    val fpJson = obj.optJSONArray("fingerprint") ?: continue
+                    if (fpJson.length() != AcousticFingerprintExtractor.NUM_BANDS) continue
+                    val fp = List(fpJson.length()) { idx ->
+                        val v = fpJson.optDouble(idx, Double.NaN)
+                        if (v.isFinite()) v.toFloat() else return@buildList
+                    }
+                    val urgency = runCatching {
+                        AlertUrgency.valueOf(obj.optString("urgency"))
+                    }.getOrDefault(AlertUrgency.ATTENTION)
+                    val rawMinRms = obj.optDouble("minRmsDb", -35.0)
+                    val minRmsDb = if (rawMinRms.isFinite()) rawMinRms.toFloat().coerceIn(-50f, -10f) else -35f
+                    val rawThreshold = obj.optDouble("matchThreshold", 0.84)
+                    val threshold = if (rawThreshold.isFinite()) rawThreshold.toFloat().coerceIn(0.70f, 0.94f) else 0.84f
+                    add(
+                        CustomSoundProfile(
+                            id = id,
+                            name = name.take(40),
+                            urgency = urgency,
+                            fingerprint = fp,
+                            minRmsDb = minRmsDb,
+                            matchThreshold = threshold,
+                            enabled = obj.optBoolean("enabled", true),
+                            createdAtMs = obj.optLong("createdAtMs", 0L).coerceAtLeast(0L)
                         )
                     )
                 }
@@ -409,5 +590,6 @@ class SettingsRepository(private val context: Context) {
 
     companion object {
         private const val MAX_HISTORY_ITEMS = 50
+        const val MAX_CUSTOM_SOUNDS = 8
     }
 }

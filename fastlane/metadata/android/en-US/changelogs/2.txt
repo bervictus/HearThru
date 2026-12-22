@@ -1,0 +1,5 @@
+HearThru v1.1.0:
+- Teach up to 8 custom sounds (3s x 2 samples, 32-band fingerprint in RAM; raw audio never saved)
+- 3 Pass-Through EQ modes (Natural / Voice / Wind) with Android NoiseSuppressor
+- Smart false alarm filter (2-frame confirmation for sustained sounds, instant for sharp hazards)
+- Mark false alarms in History to tighten sensitivity automatically

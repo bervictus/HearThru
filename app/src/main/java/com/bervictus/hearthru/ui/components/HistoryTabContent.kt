@@ -57,6 +57,7 @@ import kotlin.math.roundToInt
 @Composable
 fun HistoryTabContent(
     alerts: List<AlertEvent>,
+    onMarkFalseAlarm: (String) -> Unit,
     onDeleteAlert: (String) -> Unit,
     onClearHistory: () -> Unit,
     modifier: Modifier = Modifier
@@ -318,16 +319,29 @@ fun HistoryTabContent(
                                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                                         ) {
                                             Text(
-                                                text = stringResource(event.category.displayNameRes),
+                                                text = event.customSoundName?.takeIf { it.isNotBlank() }
+                                                    ?: stringResource(event.category.displayNameRes),
                                                 style = MaterialTheme.typography.titleSmall,
-                                                color = MaterialTheme.colorScheme.onSurface,
-                                                maxLines = 1
+                                                color = if (event.isFalseAlarm) {
+                                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                                } else {
+                                                    MaterialTheme.colorScheme.onSurface
+                                                },
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                                modifier = Modifier.weight(1f, fill = false)
                                             )
                                             if (event.isTest) {
                                                 Text(
                                                     text = stringResource(R.string.tag_test),
                                                     style = MaterialTheme.typography.labelSmall.monoTabular(),
                                                     color = MaterialTheme.colorScheme.tertiary
+                                                )
+                                            } else if (event.isFalseAlarm) {
+                                                Text(
+                                                    text = stringResource(R.string.tag_false_alarm),
+                                                    style = MaterialTheme.typography.labelSmall.monoTabular(),
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                                 )
                                             }
                                         }
@@ -338,6 +352,17 @@ fun HistoryTabContent(
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis
                                         )
+                                        if (!event.isTest && !event.isFalseAlarm) {
+                                            Text(
+                                                text = stringResource(R.string.action_mark_false_alarm),
+                                                style = MaterialTheme.typography.labelSmall.monoTabular(),
+                                                color = MaterialTheme.colorScheme.primary,
+                                                modifier = Modifier
+                                                    .clip(RoundedCornerShape(6.dp))
+                                                    .clickable { onMarkFalseAlarm(event.id) }
+                                                    .padding(top = 4.dp, bottom = 2.dp)
+                                            )
+                                        }
                                     }
 
                                     Text(

@@ -144,6 +144,23 @@ enum class PassThroughGain(val multiplier: Float, val tag: String) {
     BOOST(2.0f, "2.0x")
 }
 
+enum class PassThroughMode {
+    NATURAL,
+    VOICE_FOCUS,
+    WIND_GUARD
+}
+
+data class CustomSoundProfile(
+    val id: String,
+    val name: String,
+    val urgency: AlertUrgency = AlertUrgency.ATTENTION,
+    val fingerprint: List<Float>,
+    val minRmsDb: Float = -35f,
+    val matchThreshold: Float = 0.84f,
+    val enabled: Boolean = true,
+    val createdAtMs: Long = 0L
+)
+
 enum class CategorySensitivityBias(
     @StringRes val labelRes: Int,
     val thresholdDelta: Float,
@@ -186,8 +203,15 @@ data class AlertEvent(
     val matchedLabel: String,
     val confidence: Float,
     val timestampMs: Long,
-    val isTest: Boolean = false
-)
+    val isTest: Boolean = false,
+    val isFalseAlarm: Boolean = false,
+    val customSoundId: String? = null,
+    val customSoundName: String? = null,
+    val customUrgency: AlertUrgency? = null
+) {
+    val effectiveUrgency: AlertUrgency
+        get() = customUrgency ?: category.urgency
+}
 
 data class LiveSoundScore(
     val label: String,
@@ -212,6 +236,9 @@ data class AppSettings(
     val useDynamicColor: Boolean = false,
     val autoPassThroughOnAlert: Boolean = true,
     val passThroughGain: PassThroughGain = PassThroughGain.CLEAR,
+    val passThroughMode: PassThroughMode = PassThroughMode.NATURAL,
+    val falseAlarmFilterEnabled: Boolean = true,
+    val customSounds: List<CustomSoundProfile> = emptyList(),
     val onboardingCompleted: Boolean = false,
     val categoryBiases: Map<SoundCategory, CategorySensitivityBias> = emptyMap(),
     val quietHoursEnabled: Boolean = false,

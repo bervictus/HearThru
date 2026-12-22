@@ -1,0 +1,5 @@
+HearThru v1.1.0:
+- Bis zu 8 eigene Geräusche anlernen (2 x 3 s, 32-Band-Profil im RAM; kein Rohaudio gespeichert)
+- 3 Pass-Through-EQ-Modi (Natürlich / Sprache / Wind) mit Rauschunterdrückung
+- Fehlalarm-Filter (2-Frame-Bestätigung bei Dauertönen, akute Gefahren sofort)
+- Im Verlauf als Fehlalarm markieren, um die Schwelle automatisch anzupassen

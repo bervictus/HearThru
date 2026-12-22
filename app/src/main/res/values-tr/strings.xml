@@ -380,4 +380,36 @@
     <string name="action_share">Paylaş</string>
     <string name="history_export_subject">HearThru Uyarı Geçmişi</string>
     <string name="history_share_chooser">Uyarı geçmişini paylaş</string>
+    <!-- v1.1 Audio Intelligence & Quality -->
+    <string name="pass_through_mode_label">EQ VE FİLTRE</string>
+    <string name="pass_through_mode_natural">Doğal</string>
+    <string name="pass_through_mode_voice">Konuşma</string>
+    <string name="pass_through_mode_wind">Rüzgâr</string>
+    <string name="pass_through_mode_natural_desc">Dengeli 80 Hz uğultu kesimi ve yumuşak sınırlayıcı</string>
+    <string name="pass_through_mode_voice_desc">300 Hz ile 3.4 kHz arası konuşma vurgusu ve gürültü bastırma</string>
+    <string name="pass_through_mode_wind_desc">220 Hz rüzgâr kesimi ve gürültü bastırma</string>
+    <string name="false_alarm_filter_title">Akıllı yanlış alarm filtresi</string>
+    <string name="false_alarm_filter_desc">Sürekli sesleri 2 karede doğrular, ani tehlikelerde beklemez</string>
+    <string name="action_mark_false_alarm">Yanlış alarm</string>
+    <string name="tag_false_alarm">YANLIŞ ALARM</string>
+    <string name="section_custom_sounds">ÖZEL SESLER</string>
+    <string name="custom_sounds_count_format">%1$d/%2$d</string>
+    <string name="custom_sounds_empty">Henüz özel ses yok. Kendi kapı zilini, diyafonunu veya cihaz bipini öğret.</string>
+    <string name="custom_sound_add_btn">Yeni ses öğret</string>
+    <string name="custom_sound_limit_reached">En fazla 8 özel ses eklenebilir</string>
+    <string name="custom_sound_matched_label">Özel parmak izi eşleşmesi</string>
+    <string name="custom_sound_dialog_title">Özel ses öğret</string>
+    <string name="custom_sound_name_label">Ses adı</string>
+    <string name="custom_sound_name_hint">örn. Ev diyafonu</string>
+    <string name="custom_sound_urgency_label">UYARI SEVİYESİ</string>
+    <string name="custom_sound_sample_step">Örnek %1$d/2</string>
+    <string name="custom_sound_record_sample_1">1. örneği kaydet (3 sn)</string>
+    <string name="custom_sound_record_sample_2">2. örneği kaydet (3 sn)</string>
+    <string name="custom_sound_recording">Dinleniyor...</string>
+    <string name="custom_sound_sample_ready">Kaydetmeye hazır</string>
+    <string name="custom_sound_error_quiet">Ses çok kısık geldi. Kaynağa yaklaşıp tekrar dene.</string>
+    <string name="custom_sound_error_mismatch">İki örnek yeterince benzemedi. Aynı sesi tekrar kaydet.</string>
+    <string name="custom_sound_error_permission">Örnek kaydetmek için mikrofon izni gerekli.</string>
+    <string name="custom_sound_privacy_note">Cihazda yalnızca 32 bantlı parmak izi tutulur. Ham ses hemen silinir.</string>
+    <string name="custom_sound_save">Kaydet</string>
 </resources>

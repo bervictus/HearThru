@@ -380,4 +380,36 @@
     <string name="action_share">Teilen</string>
     <string name="history_export_subject">HearThru-Verlauf</string>
     <string name="history_share_chooser">Verlauf teilen</string>
+    <!-- v1.1 Audio Intelligence & Quality -->
+    <string name="pass_through_mode_label">EQ &amp; FILTER</string>
+    <string name="pass_through_mode_natural">Natürlich</string>
+    <string name="pass_through_mode_voice">Sprache</string>
+    <string name="pass_through_mode_wind">Wind</string>
+    <string name="pass_through_mode_natural_desc">Ausgewogener 80-Hz-Filter mit weichem Limiter</string>
+    <string name="pass_through_mode_voice_desc">Sprachband 300 Hz bis 3,4 kHz mit Rauschunterdrückung</string>
+    <string name="pass_through_mode_wind_desc">220-Hz-Windfilter mit Rauschunterdrückung</string>
+    <string name="false_alarm_filter_title">Fehlalarm-Filter</string>
+    <string name="false_alarm_filter_desc">Bestätigt Dauertöne über 2 Frames, akute Gefahren sofort</string>
+    <string name="action_mark_false_alarm">Fehlalarm</string>
+    <string name="tag_false_alarm">FEHLALARM</string>
+    <string name="section_custom_sounds">EIGENE GERÄUSCHE</string>
+    <string name="custom_sounds_count_format">%1$d/%2$d</string>
+    <string name="custom_sounds_empty">Noch keine eigenen Geräusche. Lerne Klingel, Gegensprechanlage oder Signalton an.</string>
+    <string name="custom_sound_add_btn">Geräusch anlernen</string>
+    <string name="custom_sound_limit_reached">Maximal 8 eigene Geräusche möglich</string>
+    <string name="custom_sound_matched_label">Eigener Fingerabdruck erkannt</string>
+    <string name="custom_sound_dialog_title">Eigenes Geräusch anlernen</string>
+    <string name="custom_sound_name_label">Name</string>
+    <string name="custom_sound_name_hint">z. B. Wohnungstür</string>
+    <string name="custom_sound_urgency_label">WARNSTUFE</string>
+    <string name="custom_sound_sample_step">Probe %1$d/2</string>
+    <string name="custom_sound_record_sample_1">1. Probe aufnehmen (3 s)</string>
+    <string name="custom_sound_record_sample_2">2. Probe aufnehmen (3 s)</string>
+    <string name="custom_sound_recording">Hört zu...</string>
+    <string name="custom_sound_sample_ready">Bereit zum Speichern</string>
+    <string name="custom_sound_error_quiet">Zu leise. Gehe näher heran und versuche es erneut.</string>
+    <string name="custom_sound_error_mismatch">Die Proben passen nicht zusammen. Nimm dasselbe Geräusch erneut auf.</string>
+    <string name="custom_sound_error_permission">Für die Aufnahme ist die Mikrofonberechtigung nötig.</string>
+    <string name="custom_sound_privacy_note">Nur ein 32-Band-Profil wird lokal gespeichert. Rohaudio wird sofort verworfen.</string>
+    <string name="custom_sound_save">Speichern</string>
 </resources>

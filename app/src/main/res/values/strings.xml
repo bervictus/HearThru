@@ -380,4 +380,36 @@
     <string name="action_share">Share</string>
     <string name="history_export_subject">HearThru Alert History</string>
     <string name="history_share_chooser">Share alert log</string>
+    <!-- v1.1 Audio Intelligence & Quality -->
+    <string name="pass_through_mode_label">EQ &amp; FILTER</string>
+    <string name="pass_through_mode_natural">Natural</string>
+    <string name="pass_through_mode_voice">Voice</string>
+    <string name="pass_through_mode_wind">Wind</string>
+    <string name="pass_through_mode_natural_desc">Balanced 80 Hz rumble cut with soft peak limiting</string>
+    <string name="pass_through_mode_voice_desc">300 Hz to 3.4 kHz voice band boost with noise suppression</string>
+    <string name="pass_through_mode_wind_desc">220 Hz wind cut with noise suppression</string>
+    <string name="false_alarm_filter_title">Smart false alarm filter</string>
+    <string name="false_alarm_filter_desc">Confirms sustained sounds over 2 frames while instant hazards stay immediate</string>
+    <string name="action_mark_false_alarm">False alarm</string>
+    <string name="tag_false_alarm">FALSE ALARM</string>
+    <string name="section_custom_sounds">CUSTOM SOUNDS</string>
+    <string name="custom_sounds_count_format">%1$d/%2$d</string>
+    <string name="custom_sounds_empty">No custom sounds yet. Teach your doorbell, intercom, or kettle beep.</string>
+    <string name="custom_sound_add_btn">Teach a sound</string>
+    <string name="custom_sound_limit_reached">Maximum of 8 custom sounds reached</string>
+    <string name="custom_sound_matched_label">Custom fingerprint match</string>
+    <string name="custom_sound_dialog_title">Teach a custom sound</string>
+    <string name="custom_sound_name_label">Sound name</string>
+    <string name="custom_sound_name_hint">e.g. Home intercom</string>
+    <string name="custom_sound_urgency_label">ALERT LEVEL</string>
+    <string name="custom_sound_sample_step">Sample %1$d/2</string>
+    <string name="custom_sound_record_sample_1">Record 1st sample (3s)</string>
+    <string name="custom_sound_record_sample_2">Record 2nd sample (3s)</string>
+    <string name="custom_sound_recording">Listening...</string>
+    <string name="custom_sound_sample_ready">Ready to save</string>
+    <string name="custom_sound_error_quiet">Sound was too quiet. Move closer and try again.</string>
+    <string name="custom_sound_error_mismatch">The two samples didn\'t match. Record the same sound again.</string>
+    <string name="custom_sound_error_permission">Microphone permission is required to record a sample.</string>
+    <string name="custom_sound_privacy_note">Only a 32-band fingerprint is saved on-device. Raw audio is discarded immediately.</string>
+    <string name="custom_sound_save">Save sound</string>
 </resources>

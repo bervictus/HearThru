@@ -193,7 +193,8 @@ class NotificationHelper(private val context: Context) {
         ensureChannels()
 
         val confidencePercent = (event.confidence * 100f).roundToInt()
-        val categoryName = context.getString(event.category.displayNameRes)
+        val categoryName = event.customSoundName?.takeIf { it.isNotBlank() }
+            ?: context.getString(event.category.displayNameRes)
         val title = if (event.isTest) {
             context.getString(R.string.notif_alert_title_test, categoryName)
         } else {

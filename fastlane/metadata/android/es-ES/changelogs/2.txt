@@ -1,0 +1,5 @@
+HearThru v1.1.0:
+- Enseña hasta 8 sonidos propios (2 x 3 s, huella de 32 bandas en RAM; no guarda audio)
+- 3 modos EQ Pass-Through (Natural / Voz / Viento) con reducción de ruido
+- Filtro de falsas alertas (2 cuadros en sonidos continuos, inmediato en peligros bruscos)
+- Marca falsas alertas en el historial para ajustar la sensibilidad automáticamente

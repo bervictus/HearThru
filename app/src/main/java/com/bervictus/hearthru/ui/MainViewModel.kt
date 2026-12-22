@@ -7,12 +7,14 @@ import com.bervictus.hearthru.di.AppContainer
 import com.bervictus.hearthru.model.AlertEvent
 import com.bervictus.hearthru.model.AppSettings
 import com.bervictus.hearthru.model.CategorySensitivityBias
+import com.bervictus.hearthru.model.CustomSoundProfile
 import com.bervictus.hearthru.model.EnvironmentProfile
 import com.bervictus.hearthru.model.HeadsetState
 import com.bervictus.hearthru.model.InputMicOption
 import com.bervictus.hearthru.model.MediaAlertBehavior
 import com.bervictus.hearthru.model.MonitorRuntimeState
 import com.bervictus.hearthru.model.PassThroughGain
+import com.bervictus.hearthru.model.PassThroughMode
 import com.bervictus.hearthru.model.SoundCategory
 import com.bervictus.hearthru.model.ThemeMode
 import kotlinx.coroutines.flow.SharingStarted
@@ -148,6 +150,42 @@ class MainViewModel(
     fun setPassThroughGain(gain: PassThroughGain) {
         viewModelScope.launch {
             container.settingsRepository.setPassThroughGain(gain)
+        }
+    }
+
+    fun setPassThroughMode(mode: PassThroughMode) {
+        viewModelScope.launch {
+            container.settingsRepository.setPassThroughMode(mode)
+        }
+    }
+
+    fun setFalseAlarmFilterEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            container.settingsRepository.setFalseAlarmFilterEnabled(enabled)
+        }
+    }
+
+    fun addCustomSound(profile: CustomSoundProfile) {
+        viewModelScope.launch {
+            container.settingsRepository.addCustomSound(profile)
+        }
+    }
+
+    fun toggleCustomSound(id: String, enabled: Boolean) {
+        viewModelScope.launch {
+            container.settingsRepository.toggleCustomSound(id, enabled)
+        }
+    }
+
+    fun deleteCustomSound(id: String) {
+        viewModelScope.launch {
+            container.settingsRepository.deleteCustomSound(id)
+        }
+    }
+
+    fun markAlertFalseAlarm(alertId: String) {
+        viewModelScope.launch {
+            container.settingsRepository.markAlertFalseAlarm(alertId)
         }
     }
 

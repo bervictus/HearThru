@@ -16,6 +16,7 @@ import com.google.mediapipe.tasks.components.containers.AudioData
 import com.google.mediapipe.tasks.core.BaseOptions
 import com.bervictus.hearthru.R
 import com.bervictus.hearthru.model.CategorySensitivityBias
+import com.bervictus.hearthru.model.CustomSoundProfile
 import com.bervictus.hearthru.model.LiveSoundScore
 import com.bervictus.hearthru.model.SoundCategory
 import java.util.concurrent.atomic.AtomicBoolean
@@ -28,10 +29,12 @@ class AmbientSoundClassifier(
     private val onAudioLevel: (db: Float, normalized: Float) -> Unit,
     private val onSoundDetected: (category: SoundCategory, matchedLabel: String, confidence: Float) -> Unit,
     private val onError: (String) -> Unit,
-    private val onTopScores: (List<LiveSoundScore>) -> Unit = {}
+    private val onTopScores: (List<LiveSoundScore>) -> Unit = {},
+    private val onCustomSoundDetected: (profile: CustomSoundProfile, similarity: Float) -> Unit = { _, _ -> }
 ) {
 
     private val mapper = YamnetCategoryMapper()
+    private val temporalTracker = TemporalConfirmationTracker()
     private val classifierLock = Any()
     private val resourceLock = Any()
 
@@ -53,6 +56,18 @@ class AmbientSoundClassifier(
     private var categoryBiases: Map<SoundCategory, CategorySensitivityBias> = emptyMap()
 
     @Volatile
+    private var falseAlarmFilterEnabled: Boolean = true
+
+    @Volatile
+    private var customSounds: List<CustomSoundProfile> = emptyList()
+
+    @Volatile
+    private var pendingCustomId: String? = null
+
+    @Volatile
+    private var pendingCustomTimeMs: Long = 0L
+
+    @Volatile
     private var lastRmsDb: Float = -60f
 
     @Volatile
@@ -68,14 +83,35 @@ class AmbientSoundClassifier(
         enabledCategories: Set<SoundCategory>,
         categoryBiases: Map<SoundCategory, CategorySensitivityBias> = emptyMap()
     ) {
+        updateConfig(
+            sensitivity = sensitivity,
+            enabledCategories = enabledCategories,
+            categoryBiases = categoryBiases,
+            falseAlarmFilterEnabled = falseAlarmFilterEnabled,
+            customSounds = customSounds
+        )
+    }
+
+    fun updateConfig(
+        sensitivity: Float,
+        enabledCategories: Set<SoundCategory>,
+        categoryBiases: Map<SoundCategory, CategorySensitivityBias> = emptyMap(),
+        falseAlarmFilterEnabled: Boolean = true,
+        customSounds: List<CustomSoundProfile> = emptyList()
+    ) {
         this.sensitivity = sensitivity.coerceIn(0f, 1f)
         this.enabledCategories = enabledCategories
         this.categoryBiases = categoryBiases
+        this.falseAlarmFilterEnabled = falseAlarmFilterEnabled
+        this.customSounds = customSounds
     }
 
     fun muteTemporarily(durationMs: Long) {
         val target = SystemClock.elapsedRealtime() + durationMs
         muteUntilElapsedMs = max(muteUntilElapsedMs, target)
+        temporalTracker.reset()
+        pendingCustomId = null
+        pendingCustomTimeMs = 0L
     }
 
     @SuppressLint("MissingPermission")
@@ -140,6 +176,9 @@ class AmbientSoundClassifier(
         }
 
         val released = AtomicBoolean(false)
+        temporalTracker.reset()
+        pendingCustomId = null
+        pendingCustomTimeMs = 0L
         synchronized(resourceLock) {
             audioRecord = record
             recordReleased = released
@@ -230,6 +269,40 @@ class AmbientSoundClassifier(
                     continue
                 }
 
+                val activeCustomProfiles = customSounds.filter { it.enabled }
+                if (activeCustomProfiles.isNotEmpty()) {
+                    val windowResult = AcousticFingerprintExtractor.extractFromLiveWindow(windowBuffer, WINDOW_SAMPLES)
+                    val customMatch = AcousticFingerprintExtractor.matchCustomSound(
+                        windowResult = windowResult,
+                        profiles = activeCustomProfiles,
+                        sensitivity = sensitivity
+                    )
+                    val nowElapsed = SystemClock.elapsedRealtime()
+                    if (customMatch != null) {
+                        val sensDelta = (0.50f - sensitivity.coerceIn(0f, 1f)) * 0.14f
+                        val effectiveThreshold = (customMatch.profile.matchThreshold + sensDelta).coerceIn(0.70f, 0.96f)
+                        val strongDirectHit = customMatch.similarity >= effectiveThreshold + 0.04f
+                        val confirmedSecondHop = pendingCustomId == customMatch.profile.id &&
+                            nowElapsed >= pendingCustomTimeMs &&
+                            (nowElapsed - pendingCustomTimeMs) <= TemporalConfirmationTracker.MAX_HOP_GAP_MS
+
+                        if (!falseAlarmFilterEnabled || strongDirectHit || confirmedSecondHop) {
+                            pendingCustomId = null
+                            pendingCustomTimeMs = 0L
+                            onCustomSoundDetected(customMatch.profile, customMatch.similarity)
+                        } else {
+                            pendingCustomId = customMatch.profile.id
+                            pendingCustomTimeMs = nowElapsed
+                        }
+                    } else {
+                        pendingCustomId = null
+                        pendingCustomTimeMs = 0L
+                    }
+                } else {
+                    pendingCustomId = null
+                    pendingCustomTimeMs = 0L
+                }
+
                 synchronized(classifierLock) {
                     val classifier = audioClassifier ?: return
                     if (!running) return
@@ -281,7 +354,7 @@ class AmbientSoundClassifier(
             }
         onTopScores(topScores)
 
-        val match = mapper.match(
+        val rawMatch = mapper.match(
             labels = labels,
             rmsDb = lastRmsDb,
             enabledCategories = enabledCategories,
@@ -289,8 +362,14 @@ class AmbientSoundClassifier(
             categoryBiases = categoryBiases
         )
 
-        if (match != null) {
-            onSoundDetected(match.category, match.matchedLabel, match.confidence)
+        val confirmed = temporalTracker.evaluate(
+            match = rawMatch,
+            enabled = falseAlarmFilterEnabled,
+            nowElapsedMs = SystemClock.elapsedRealtime()
+        )
+
+        if (confirmed != null) {
+            onSoundDetected(confirmed.category, confirmed.matchedLabel, confirmed.confidence)
         }
     }
 
@@ -308,6 +387,9 @@ class AmbientSoundClassifier(
 
     fun stop() {
         running = false
+        temporalTracker.reset()
+        pendingCustomId = null
+        pendingCustomTimeMs = 0L
 
         val record: AudioRecord?
         val released: AtomicBoolean?

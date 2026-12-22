@@ -28,7 +28,10 @@ object HistoryExporter {
         for (event in alerts) {
             sb.append('\n')
             val timestamp = formatter.format(Date(event.timestampMs))
-            val category = escapeCsvField(categoryNameProvider(event.category))
+            val category = escapeCsvField(
+                event.customSoundName?.takeIf { it.isNotBlank() }
+                    ?: categoryNameProvider(event.category)
+            )
             val matchedLabel = escapeCsvField(event.matchedLabel)
             val confidencePct = (event.confidence * 100f).roundToInt()
             val type = if (event.isTest) "test" else "real"

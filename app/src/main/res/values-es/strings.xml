@@ -380,4 +380,36 @@
     <string name="action_share">Compartir</string>
     <string name="history_export_subject">Historial de HearThru</string>
     <string name="history_share_chooser">Compartir historial</string>
+    <!-- v1.1 Audio Intelligence & Quality -->
+    <string name="pass_through_mode_label">EQ Y FILTRO</string>
+    <string name="pass_through_mode_natural">Natural</string>
+    <string name="pass_through_mode_voice">Voz</string>
+    <string name="pass_through_mode_wind">Viento</string>
+    <string name="pass_through_mode_natural_desc">Corte equilibrado de 80 Hz con limitador suave</string>
+    <string name="pass_through_mode_voice_desc">Banda vocal 300 Hz a 3,4 kHz con reducción de ruido</string>
+    <string name="pass_through_mode_wind_desc">Filtro de viento 220 Hz con reducción de ruido</string>
+    <string name="false_alarm_filter_title">Filtro de falsas alertas</string>
+    <string name="false_alarm_filter_desc">Confirma sonidos continuos en 2 cuadros; peligros bruscos al instante</string>
+    <string name="action_mark_false_alarm">Falsa alerta</string>
+    <string name="tag_false_alarm">FALSA ALERTA</string>
+    <string name="section_custom_sounds">SONIDOS PROPIOS</string>
+    <string name="custom_sounds_count_format">%1$d/%2$d</string>
+    <string name="custom_sounds_empty">Aún no hay sonidos propios. Enseña tu timbre, portero o pitido.</string>
+    <string name="custom_sound_add_btn">Enseñar sonido</string>
+    <string name="custom_sound_limit_reached">Máximo de 8 sonidos propios alcanzado</string>
+    <string name="custom_sound_matched_label">Huella propia reconocida</string>
+    <string name="custom_sound_dialog_title">Enseñar sonido propio</string>
+    <string name="custom_sound_name_label">Nombre</string>
+    <string name="custom_sound_name_hint">ej. Portero casa</string>
+    <string name="custom_sound_urgency_label">NIVEL DE ALERTA</string>
+    <string name="custom_sound_sample_step">Muestra %1$d/2</string>
+    <string name="custom_sound_record_sample_1">Grabar muestra 1 (3 s)</string>
+    <string name="custom_sound_record_sample_2">Grabar muestra 2 (3 s)</string>
+    <string name="custom_sound_recording">Escuchando...</string>
+    <string name="custom_sound_sample_ready">Listo para guardar</string>
+    <string name="custom_sound_error_quiet">Sonido muy bajo. Acércate e inténtalo de nuevo.</string>
+    <string name="custom_sound_error_mismatch">Las muestras no coincidieron. Graba el mismo sonido otra vez.</string>
+    <string name="custom_sound_error_permission">Se requiere permiso de micrófono para grabar.</string>
+    <string name="custom_sound_privacy_note">Solo se guarda una huella de 32 bandas en local. El audio se descarta al instante.</string>
+    <string name="custom_sound_save">Guardar</string>
 </resources>

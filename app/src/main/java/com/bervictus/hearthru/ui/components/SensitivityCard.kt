@@ -27,6 +27,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -37,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -54,7 +56,9 @@ import kotlin.math.roundToInt
 fun SensitivityCard(
     sensitivity: Float,
     categoryBiases: Map<SoundCategory, CategorySensitivityBias>,
+    falseAlarmFilterEnabled: Boolean,
     onSensitivityChange: (Float) -> Unit,
+    onSetFalseAlarmFilterEnabled: (Boolean) -> Unit,
     onSetCategoryBias: (SoundCategory, CategorySensitivityBias) -> Unit,
     onResetCategoryBiases: () -> Unit,
     modifier: Modifier = Modifier
@@ -133,6 +137,37 @@ fun SensitivityCard(
                     selected = sensitivity >= 0.70f,
                     onClick = { onSensitivityChange(0.82f) },
                     modifier = Modifier.weight(1f)
+                )
+            }
+
+            HorizontalDivider(thickness = 1.dp, color = subtleDividerColor())
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.false_alarm_filter_title),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = stringResource(R.string.false_alarm_filter_desc),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Switch(
+                    checked = falseAlarmFilterEnabled,
+                    onCheckedChange = onSetFalseAlarmFilterEnabled,
+                    modifier = Modifier.scale(0.86f)
                 )
             }
 

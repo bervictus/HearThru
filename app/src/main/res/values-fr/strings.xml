@@ -380,4 +380,36 @@
     <string name="action_share">Partager</string>
     <string name="history_export_subject">Historique HearThru</string>
     <string name="history_share_chooser">Partager l\'historique</string>
+    <!-- v1.1 Audio Intelligence & Quality -->
+    <string name="pass_through_mode_label">EQ ET FILTRE</string>
+    <string name="pass_through_mode_natural">Naturel</string>
+    <string name="pass_through_mode_voice">Voix</string>
+    <string name="pass_through_mode_wind">Vent</string>
+    <string name="pass_through_mode_natural_desc">Filtre 80 Hz équilibré avec limiteur doux</string>
+    <string name="pass_through_mode_voice_desc">Bande vocale 300 Hz à 3,4 kHz avec réduction du bruit</string>
+    <string name="pass_through_mode_wind_desc">Filtre coupe-vent 220 Hz avec réduction du bruit</string>
+    <string name="false_alarm_filter_title">Filtre anti-fausses alertes</string>
+    <string name="false_alarm_filter_desc">Confirme les sons continus sur 2 trames, alertes brusques immédiates</string>
+    <string name="action_mark_false_alarm">Fausse alerte</string>
+    <string name="tag_false_alarm">FAUSSE ALERTE</string>
+    <string name="section_custom_sounds">SONS PERSONNALISÉS</string>
+    <string name="custom_sounds_count_format">%1$d/%2$d</string>
+    <string name="custom_sounds_empty">Aucun son personnalisé. Apprends ta sonnette, ton interphone ou un bip.</string>
+    <string name="custom_sound_add_btn">Apprendre un son</string>
+    <string name="custom_sound_limit_reached">Limite de 8 sons personnalisés atteinte</string>
+    <string name="custom_sound_matched_label">Empreinte personnalisée reconnue</string>
+    <string name="custom_sound_dialog_title">Apprendre un son personnalisé</string>
+    <string name="custom_sound_name_label">Nom du son</string>
+    <string name="custom_sound_name_hint">ex. Interphone</string>
+    <string name="custom_sound_urgency_label">NIVEAU D\'ALERTE</string>
+    <string name="custom_sound_sample_step">Extrait %1$d/2</string>
+    <string name="custom_sound_record_sample_1">Enregistrer extrait 1 (3 s)</string>
+    <string name="custom_sound_record_sample_2">Enregistrer extrait 2 (3 s)</string>
+    <string name="custom_sound_recording">Écoute...</string>
+    <string name="custom_sound_sample_ready">Prêt à enregistrer</string>
+    <string name="custom_sound_error_quiet">Son trop faible. Rapproche-toi et réessaie.</string>
+    <string name="custom_sound_error_mismatch">Les deux extraits ne correspondent pas. Recommence avec le même son.</string>
+    <string name="custom_sound_error_permission">L\'autorisation micro est requise pour enregistrer.</string>
+    <string name="custom_sound_privacy_note">Seule une empreinte 32 bandes est gardée en local. L\'audio brut est supprimé.</string>
+    <string name="custom_sound_save">Enregistrer</string>
 </resources>

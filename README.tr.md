@@ -27,10 +27,12 @@
 
 ## Özellikler
 
-- **8 Çevrimdışı Ses Kategorisi (YAMNet / MediaPipe)**
-  Araba kornası, siren ve alarm, cam kırılması, insan seslenmesi (ses seviyesi eşikli konuşma dahil), bebek ağlaması, köpek havlaması, kapı zili ve ev cihazı uyarıları.
+- **8 Çevrimdışı Ses Kategorisi + Özel Ses Öğretme (YAMNet / MediaPipe)**
+  Araba kornası, siren ve alarm, cam kırılması, insan seslenmesi (ses seviyesi eşikli konuşma dahil), bebek ağlaması, köpek havlaması, kapı zili ve ev cihazı uyarıları. Ayrıca **Özel Ses Öğretme** (3 sn × 2 örnekle en fazla 8 özel ses; cihazda yalnızca 32 bantlı parmak izi tutulur).
 - **Canlı Ortam Sesi Aktarımı (`Çevreyi Duy`)**
-  ~80 Hz yüksek geçiren rüzgâr filtresi, yumuşak `tanh` tepe sınırlayıcı ve `1.0x` / `1.5x` / `2.0x` netlik seçenekleriyle 48 kHz düşük gecikmeli aktarım. Uyarı anında otomatik 5 saniye açılır (`+5 sn` uzatılabilir) veya elle istenilen an başlatılır.
+  Yumuşak `tanh` tepe sınırlayıcı, `1.0x` / `1.5x` / `2.0x` netlik seçenekleri ve 3 DSP EQ modu (`Doğal`, `Konuşma`, `Rüzgâr` + Android `NoiseSuppressor`) ile 48 kHz düşük gecikmeli aktarım. Uyarı anında otomatik 5 saniye açılır (`+5 sn` uzatılabilir) veya elle istenilen an başlatılır.
+- **Akıllı Yanlış Alarm Azaltma**
+  Sürekli seslerde ardışık 2 kare onayı ister, ani tehlikelerde beklemez. Geçmişte **Yanlış alarm** işaretiyle ilgili kategoriyi veya özel ses eşiğini otomatik sıkılaştırır.
 - **Akıllı Medya ve Uyarı Kontrolü**
   Duraklat ve Devam Et, Sesi Kıs (kritik uyarılarda otomatik tam duraklatmaya geçer) veya Elle Başlat seçenekleri. Titreşim desenleri, özel zil sesi, isteğe bağlı sesli okuma (TTS) ve kritik uyarılarda arka LED flaş desteği.
 - **Ortam Profilleri ve Hassasiyet**

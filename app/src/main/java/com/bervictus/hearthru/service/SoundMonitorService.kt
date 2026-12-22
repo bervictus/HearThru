@@ -15,8 +15,10 @@ import com.bervictus.hearthru.ml.AmbientSoundClassifier
 import com.bervictus.hearthru.ml.YamnetLabelLocalizer
 import com.bervictus.hearthru.model.AlertEvent
 import com.bervictus.hearthru.model.AppSettings
+import com.bervictus.hearthru.model.CustomSoundProfile
 import com.bervictus.hearthru.model.HeadsetState
 import com.bervictus.hearthru.model.ListeningStatus
+import com.bervictus.hearthru.model.PassThroughMode
 import com.bervictus.hearthru.model.SoundCategory
 import com.bervictus.hearthru.util.QuietHoursCalculator
 import kotlinx.coroutines.CoroutineScope
@@ -81,6 +83,7 @@ class SoundMonitorService : Service() {
     private var latestInCall = false
 
     private val categoryCooldownMap = ConcurrentHashMap<SoundCategory, Long>()
+    private val customSoundCooldownMap = ConcurrentHashMap<String, Long>()
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -194,8 +197,9 @@ class SoundMonitorService : Service() {
         headset: HeadsetState,
         isInCall: Boolean
     ) {
-        // Keep pass-through gain synced in real time
+        // Keep pass-through gain & DSP EQ mode synced in real time
         passThroughPlayer?.setGain(settings.passThroughGain.multiplier)
+        passThroughPlayer?.setMode(settings.passThroughMode)
 
         val micLabel = resolveMicLabel(settings.selectedMicDeviceId)
         val headsetLabel = headset.deviceName
@@ -229,6 +233,7 @@ class SoundMonitorService : Service() {
                 val restarted = startPassThrough(
                     selectedMicId = settings.selectedMicDeviceId,
                     gain = settings.passThroughGain.multiplier,
+                    mode = settings.passThroughMode,
                     isManual = true,
                     endElapsedMs = 0L
                 )
@@ -328,10 +333,12 @@ class SoundMonitorService : Service() {
             stopClassifier()
             startClassifier(settings.selectedMicDeviceId, micLabel, headsetLabel)
         } else {
-            classifier?.updateSensitivityAndCategories(
+            classifier?.updateConfig(
                 sensitivity = settings.sensitivity,
                 enabledCategories = settings.enabledCategories,
-                categoryBiases = settings.categoryBiases
+                categoryBiases = settings.categoryBiases,
+                falseAlarmFilterEnabled = settings.falseAlarmFilterEnabled,
+                customSounds = settings.customSounds
             )
             appContainer.notificationHelper.updateMonitorNotification(
                 appContainer.monitorStateHolder.state.value.status,
@@ -369,13 +376,20 @@ class SoundMonitorService : Service() {
             },
             onTopScores = { scores ->
                 appContainer.monitorStateHolder.updateTopScores(scores)
+            },
+            onCustomSoundDetected = { profile, similarity ->
+                serviceScope.launch {
+                    onCustomHazardDetected(profile, similarity)
+                }
             }
         )
 
-        newClassifier.updateSensitivityAndCategories(
+        newClassifier.updateConfig(
             sensitivity = latestSettings.sensitivity,
             enabledCategories = latestSettings.enabledCategories,
-            categoryBiases = latestSettings.categoryBiases
+            categoryBiases = latestSettings.categoryBiases,
+            falseAlarmFilterEnabled = latestSettings.falseAlarmFilterEnabled,
+            customSounds = latestSettings.customSounds
         )
 
         val started = newClassifier.start(preferredDevice)
@@ -407,6 +421,7 @@ class SoundMonitorService : Service() {
     private fun startPassThrough(
         selectedMicId: Int?,
         gain: Float,
+        mode: PassThroughMode,
         isManual: Boolean,
         endElapsedMs: Long
     ): Boolean {
@@ -430,7 +445,7 @@ class SoundMonitorService : Service() {
             }
         )
 
-        val started = player.start(preferredDevice, gain)
+        val started = player.start(preferredDevice, gain, mode)
         if (started) {
             passThroughPlayer = player
             passThroughEndElapsedMs = endElapsedMs
@@ -567,6 +582,7 @@ class SoundMonitorService : Service() {
                 val started = startPassThrough(
                     selectedMicId = latestSettings.selectedMicDeviceId,
                     gain = latestSettings.passThroughGain.multiplier,
+                    mode = latestSettings.passThroughMode,
                     isManual = true,
                     endElapsedMs = 0L
                 )
@@ -696,16 +712,12 @@ class SoundMonitorService : Service() {
             categoryCooldownMap[category] = now
         }
 
-        // Prevent self-triggering on our own alert chime or TTS
-        classifier?.muteTemporarily(SELF_TRIGGER_MUTE_MS)
-
         val displayMatchedLabel = if (isTest) {
             matchedLabel
         } else {
             YamnetLabelLocalizer.localize(this, matchedLabel)
         }
 
-        val settings = latestSettings
         val event = AlertEvent(
             id = UUID.randomUUID().toString(),
             category = category,
@@ -714,22 +726,56 @@ class SoundMonitorService : Service() {
             timestampMs = now,
             isTest = isTest
         )
+        dispatchAlertEvent(event, ttsPhrase = getString(category.ttsPhraseRes))
+    }
+
+    private fun onCustomHazardDetected(
+        profile: CustomSoundProfile,
+        similarity: Float
+    ) {
+        val now = System.currentTimeMillis()
+        val lastTriggered = customSoundCooldownMap[profile.id] ?: 0L
+        if (now - lastTriggered < CATEGORY_COOLDOWN_MS) {
+            return
+        }
+        customSoundCooldownMap[profile.id] = now
+
+        val event = AlertEvent(
+            id = UUID.randomUUID().toString(),
+            category = SoundCategory.DOORBELL,
+            matchedLabel = getString(R.string.custom_sound_matched_label),
+            confidence = similarity.coerceIn(0f, 1f),
+            timestampMs = now,
+            isTest = false,
+            customSoundId = profile.id,
+            customSoundName = profile.name,
+            customUrgency = profile.urgency
+        )
+        dispatchAlertEvent(event, ttsPhrase = profile.name)
+    }
+
+    private fun dispatchAlertEvent(event: AlertEvent, ttsPhrase: String) {
+        // Prevent self-triggering on our own alert chime or TTS
+        classifier?.muteTemporarily(SELF_TRIGGER_MUTE_MS)
+
+        val settings = latestSettings
+        val urgency = event.effectiveUrgency
 
         appContainer.monitorStateHolder.setActiveAlert(event)
-        appContainer.mediaFocusController.handleAlertMedia(settings.mediaAlertBehavior, category.urgency)
+        appContainer.mediaFocusController.handleAlertMedia(settings.mediaAlertBehavior, urgency)
 
         if (settings.vibrationEnabled) {
-            appContainer.alertVibrator.triggerPattern(category.urgency)
+            appContainer.alertVibrator.triggerPattern(urgency)
         }
 
         if (settings.flashAlertEnabled) {
-            appContainer.alertFlashController.triggerFlash(category.urgency, isTest = isTest)
+            appContainer.alertFlashController.triggerFlash(urgency, isTest = event.isTest)
         }
 
         appContainer.alertSoundPlayer.playAlert(
             ringtoneUriString = settings.ringtoneUri,
             ttsEnabled = settings.ttsEnabled,
-            ttsPhrase = getString(category.ttsPhraseRes)
+            ttsPhrase = ttsPhrase
         )
 
         appContainer.notificationHelper.showAlertNotification(event)
@@ -764,6 +810,7 @@ class SoundMonitorService : Service() {
                 val started = startPassThrough(
                     selectedMicId = latestSettings.selectedMicDeviceId,
                     gain = latestSettings.passThroughGain.multiplier,
+                    mode = latestSettings.passThroughMode,
                     isManual = false,
                     endElapsedMs = endElapsed
                 )

@@ -7,9 +7,11 @@ import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.AudioTrack
 import android.media.MediaRecorder
+import android.media.audiofx.NoiseSuppressor
 import android.os.Process
 import android.os.SystemClock
 import android.util.Log
+import com.bervictus.hearthru.model.PassThroughMode
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
@@ -28,8 +30,12 @@ class AmbientPassThroughPlayer(
     @Volatile
     private var currentGain = 1.5f
 
+    @Volatile
+    private var currentMode: PassThroughMode = PassThroughMode.NATURAL
+
     private var audioRecord: AudioRecord? = null
     private var audioTrack: AudioTrack? = null
+    private var noiseSuppressor: NoiseSuppressor? = null
     private var sessionReleased: AtomicBoolean? = null
     private var workerThread: Thread? = null
 
@@ -39,10 +45,24 @@ class AmbientPassThroughPlayer(
         currentGain = gain.coerceIn(0.5f, 2.5f)
     }
 
+    fun setMode(mode: PassThroughMode) {
+        currentMode = mode
+        synchronized(resourceLock) {
+            runCatching {
+                noiseSuppressor?.enabled = (mode != PassThroughMode.NATURAL)
+            }
+        }
+    }
+
     @SuppressLint("MissingPermission")
-    fun start(preferredDevice: AudioDeviceInfo?, gain: Float): Boolean {
+    fun start(
+        preferredDevice: AudioDeviceInfo?,
+        gain: Float,
+        mode: PassThroughMode = PassThroughMode.NATURAL
+    ): Boolean {
         if (runningFlag.get()) {
             setGain(gain)
+            setMode(mode)
             return true
         }
 
@@ -138,17 +158,29 @@ class AmbientPassThroughPlayer(
             return false
         }
 
+        val ns: NoiseSuppressor? = runCatching {
+            if (NoiseSuppressor.isAvailable()) {
+                NoiseSuppressor.create(record.audioSessionId)?.apply {
+                    enabled = (mode != PassThroughMode.NATURAL)
+                }
+            } else {
+                null
+            }
+        }.getOrNull()
+
         dsp.reset()
         setGain(gain)
+        currentMode = mode
         runningFlag.set(true)
 
         val released = AtomicBoolean(false)
         synchronized(resourceLock) {
             audioRecord = record
             audioTrack = track
+            noiseSuppressor = ns
             sessionReleased = released
             val thread = Thread({
-                runPassThroughLoop(record, track, released)
+                runPassThroughLoop(record, track, ns, released)
             }, "HearThruPassThrough")
             workerThread = thread
             thread.start()
@@ -160,6 +192,7 @@ class AmbientPassThroughPlayer(
     private fun runPassThroughLoop(
         record: AudioRecord,
         track: AudioTrack,
+        ns: NoiseSuppressor?,
         released: AtomicBoolean
     ) {
         runCatching { Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO) }
@@ -173,7 +206,7 @@ class AmbientPassThroughPlayer(
                 if (!runningFlag.get()) break
 
                 if (read > 0) {
-                    val (db, normalized) = dsp.processInPlace(buffer, read, currentGain)
+                    val (db, normalized) = dsp.processInPlace(buffer, read, currentGain, currentMode)
                     val written = track.write(buffer, 0, read, AudioTrack.WRITE_BLOCKING)
                     if (written < 0) {
                         Log.e(TAG, "AudioTrack.write error: $written")
@@ -207,10 +240,11 @@ class AmbientPassThroughPlayer(
             synchronized(resourceLock) {
                 if (audioRecord === record) audioRecord = null
                 if (audioTrack === track) audioTrack = null
+                if (noiseSuppressor === ns) noiseSuppressor = null
                 if (sessionReleased === released) sessionReleased = null
                 if (workerThread === Thread.currentThread()) workerThread = null
             }
-            safeRelease(record, track, released)
+            safeRelease(record, track, ns, released)
         }
     }
 
@@ -219,11 +253,13 @@ class AmbientPassThroughPlayer(
 
         val record: AudioRecord?
         val track: AudioTrack?
+        val ns: NoiseSuppressor?
         val released: AtomicBoolean?
         val thread: Thread?
         synchronized(resourceLock) {
             record = audioRecord
             track = audioTrack
+            ns = noiseSuppressor
             released = sessionReleased
             thread = workerThread
         }
@@ -244,11 +280,12 @@ class AmbientPassThroughPlayer(
             synchronized(resourceLock) {
                 if (audioRecord === record) audioRecord = null
                 if (audioTrack === track) audioTrack = null
+                if (noiseSuppressor === ns) noiseSuppressor = null
                 if (sessionReleased === released) sessionReleased = null
                 if (workerThread === thread) workerThread = null
             }
-            if (record != null || track != null) {
-                safeRelease(record, track, released)
+            if (record != null || track != null || ns != null) {
+                safeRelease(record, track, ns, released)
             }
         }
         dsp.reset()
@@ -257,9 +294,11 @@ class AmbientPassThroughPlayer(
     private fun safeRelease(
         record: AudioRecord?,
         track: AudioTrack?,
+        ns: NoiseSuppressor? = null,
         released: AtomicBoolean? = null
     ) {
         if (released != null && !released.compareAndSet(false, true)) return
+        ns?.let { runCatching { it.release() } }
         track?.let {
             runCatching { it.pause() }
             runCatching { it.flush() }

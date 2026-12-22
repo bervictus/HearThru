@@ -783,7 +783,7 @@ fun ActiveAlertTakeoverCard(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    val urgencyLabel = stringResource(alert.category.urgency.badgeLabelRes)
+                    val urgencyLabel = stringResource(alert.effectiveUrgency.badgeLabelRes)
                     Text(
                         text = if (alert.isTest) {
                             stringResource(R.string.alert_kicker_test, urgencyLabel)
@@ -802,7 +802,8 @@ fun ActiveAlertTakeoverCard(
 
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(
-                        text = stringResource(alert.category.displayNameRes),
+                        text = alert.customSoundName?.takeIf { it.isNotBlank() }
+                            ?: stringResource(alert.category.displayNameRes),
                         style = MaterialTheme.typography.headlineSmall,
                         color = MaterialTheme.colorScheme.onErrorContainer
                     )

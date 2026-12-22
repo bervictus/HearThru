@@ -1,6 +1,7 @@
 package com.bervictus.hearthru
 
 import com.bervictus.hearthru.audio.AudioDspProcessor
+import com.bervictus.hearthru.model.PassThroughMode
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -58,6 +59,44 @@ class AudioDspProcessorTest {
         assertTrue("Expected rms 1.5x ($rms15) < 2.0x ($rms20)", rms15 < rms20)
         assertTrue("Expected db 1.0x ($db10) < 1.5x ($db15)", db10 < db15)
         assertTrue("Expected db 1.5x ($db15) < 2.0x ($db20)", db15 < db20)
+    }
+
+    @Test
+    fun windGuardAttenuatesLowFrequencyRumbleMoreThanVoiceBand() {
+        val lowRumble = sineWave(freqHz = 80.0, length = 4096, amplitude = 8000.0)
+        val speechMid = sineWave(freqHz = 1200.0, length = 4096, amplitude = 8000.0)
+
+        AudioDspProcessor().processInPlace(lowRumble, lowRumble.size, 1.0f, PassThroughMode.WIND_GUARD)
+        AudioDspProcessor().processInPlace(speechMid, speechMid.size, 1.0f, PassThroughMode.WIND_GUARD)
+
+        val lowRms = rmsOf(lowRumble.copyOfRange(2048, 4096))
+        val midRms = rmsOf(speechMid.copyOfRange(2048, 4096))
+
+        assertTrue("Expected 80 Hz rumble ($lowRms) strongly attenuated below 1.2 kHz ($midRms)", lowRms < midRms * 0.30)
+    }
+
+    @Test
+    fun voiceFocusEmphasizesSpeechBandAndCutsRumbleAndHiss() {
+        val lowRumble = sineWave(freqHz = 100.0, length = 4096, amplitude = 6000.0)
+        val speechPresence = sineWave(freqHz = 1800.0, length = 4096, amplitude = 6000.0)
+        val highHiss = sineWave(freqHz = 9000.0, length = 4096, amplitude = 6000.0)
+
+        AudioDspProcessor().processInPlace(lowRumble, lowRumble.size, 1.0f, PassThroughMode.VOICE_FOCUS)
+        AudioDspProcessor().processInPlace(speechPresence, speechPresence.size, 1.0f, PassThroughMode.VOICE_FOCUS)
+        AudioDspProcessor().processInPlace(highHiss, highHiss.size, 1.0f, PassThroughMode.VOICE_FOCUS)
+
+        val lowRms = rmsOf(lowRumble.copyOfRange(2048, 4096))
+        val midRms = rmsOf(speechPresence.copyOfRange(2048, 4096))
+        val highRms = rmsOf(highHiss.copyOfRange(2048, 4096))
+
+        assertTrue("Expected 1.8 kHz presence ($midRms) > 100 Hz rumble ($lowRms)", midRms > lowRms * 4.0)
+        assertTrue("Expected 1.8 kHz presence ($midRms) > 9 kHz hiss ($highRms)", midRms > highRms * 4.0)
+    }
+
+    private fun sineWave(freqHz: Double, length: Int, amplitude: Double): ShortArray {
+        return ShortArray(length) { i ->
+            (amplitude * sin(2.0 * PI * freqHz * i / 48000.0)).toInt().toShort()
+        }
     }
 
     private fun rmsOf(samples: ShortArray): Double {

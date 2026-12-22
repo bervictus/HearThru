@@ -32,6 +32,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.bervictus.hearthru.R
 import com.bervictus.hearthru.model.PassThroughGain
+import com.bervictus.hearthru.model.PassThroughMode
 import com.bervictus.hearthru.ui.theme.accentBorderColor
 import com.bervictus.hearthru.ui.theme.hairlineBorderColor
 import com.bervictus.hearthru.ui.theme.monoTabular
@@ -40,8 +41,10 @@ import com.bervictus.hearthru.ui.theme.monoTabular
 fun PassThroughSettingsCard(
     autoPassThrough: Boolean,
     passThroughGain: PassThroughGain,
+    passThroughMode: PassThroughMode,
     onSetAutoPassThrough: (Boolean) -> Unit,
     onSetPassThroughGain: (PassThroughGain) -> Unit,
+    onSetPassThroughMode: (PassThroughMode) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val borderColor by animateColorAsState(
@@ -169,6 +172,84 @@ fun PassThroughSettingsCard(
                         }
                     }
                 }
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = stringResource(R.string.pass_through_mode_label),
+                    style = MaterialTheme.typography.labelSmall.monoTabular(),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    val modes = listOf(
+                        PassThroughMode.NATURAL to R.string.pass_through_mode_natural,
+                        PassThroughMode.VOICE_FOCUS to R.string.pass_through_mode_voice,
+                        PassThroughMode.WIND_GUARD to R.string.pass_through_mode_wind
+                    )
+                    modes.forEach { (mode, labelRes) ->
+                        val selected = mode == passThroughMode
+                        val bg by animateColorAsState(
+                            targetValue = if (selected) {
+                                MaterialTheme.colorScheme.surfaceContainerHigh
+                            } else {
+                                MaterialTheme.colorScheme.surfaceContainerLowest
+                            },
+                            animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+                            label = "ptModeBg_${mode.name}"
+                        )
+                        val pillBorder by animateColorAsState(
+                            targetValue = if (selected) accentBorderColor() else hairlineBorderColor(),
+                            label = "ptModeBorder_${mode.name}"
+                        )
+
+                        Surface(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(RoundedCornerShape(10.dp))
+                                .clickable { onSetPassThroughMode(mode) },
+                            shape = RoundedCornerShape(10.dp),
+                            color = bg,
+                            border = BorderStroke(1.dp, pillBorder),
+                            shadowElevation = 0.dp
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 10.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = stringResource(labelRes),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                    color = if (selected) {
+                                        MaterialTheme.colorScheme.primary
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurfaceVariant
+                                    },
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
+                    }
+                }
+
+                Text(
+                    text = stringResource(
+                        when (passThroughMode) {
+                            PassThroughMode.NATURAL -> R.string.pass_through_mode_natural_desc
+                            PassThroughMode.VOICE_FOCUS -> R.string.pass_through_mode_voice_desc
+                            PassThroughMode.WIND_GUARD -> R.string.pass_through_mode_wind_desc
+                        }
+                    ),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f)
+                )
             }
 
             Text(

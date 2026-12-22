@@ -27,10 +27,12 @@
 
 ## Features
 
-- **8 On-Device Sound Categories (YAMNet / MediaPipe)**
-  Car horn, siren and alarm, glass break, human calling (plus volume-gated speech), baby cry, dog bark, doorbell/knock, and appliance alerts.
+- **8 On-Device Sound Categories + Custom Sounds (YAMNet / MediaPipe)**
+  Car horn, siren and alarm, glass break, human calling (plus volume-gated speech), baby cry, dog bark, doorbell/knock, and appliance alerts. Plus **Custom Sound Enrollment** (teach up to 8 personal sounds with two 3-second samples; only a 32-band fingerprint is kept on-device).
 - **Live Ambient Pass-Through (`HearThru`)**
-  Low-latency 48 kHz microphone-to-headphone pass-through with a ~80 Hz high-pass wind filter, smooth `tanh` soft peak limiter, and `1.0x` / `1.5x` / `2.0x` gain presets. Opens automatically for 5 seconds on alerts (extendable with `+5s`) or manually anytime.
+  Low-latency 48 kHz microphone-to-headphone pass-through with a smooth `tanh` soft peak limiter, `1.0x` / `1.5x` / `2.0x` gain presets, and 3 DSP EQ modes (`Natural`, `Voice Focus`, `Wind Guard` with Android `NoiseSuppressor`). Opens automatically for 5 seconds on alerts (extendable with `+5s`) or manually anytime.
+- **Smart False Alarm Reduction**
+  Requires 2 consecutive hops for sustained sound categories while keeping impulsive hazards instant, and lets you mark false alarms in History to automatically tighten sensitivity or custom sound thresholds.
 - **Smart Media & Alert Policies**
   Choose between Pause & Resume, Duck Volume (automatically upgrades to full pause on `CRITICAL` sounds), or Pause Manually. Combine custom ringtones, urgency-scaled vibration waveforms, optional TTS readout, and rear LED flash pulses.
 - **Environment Profiles & Per-Category Tuning**

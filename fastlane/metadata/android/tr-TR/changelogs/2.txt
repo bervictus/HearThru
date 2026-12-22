@@ -1,0 +1,5 @@
+HearThru v1.1.0:
+- 8 adede kadar özel ses öğretme (3 sn x 2 örnek, 32 bantlı parmak izi; ham ses kaydedilmez)
+- 3 Pass-Through EQ modu (Doğal / Konuşma / Rüzgâr) ve gürültü bastırma
+- Akıllı yanlış alarm filtresi (sürekli seslerde 2 kare onayı, ani tehlikelerde anında uyarı)
+- Geçmişte 'Yanlış alarm' işaretiyle otomatik hassasiyet sıkılaştırma

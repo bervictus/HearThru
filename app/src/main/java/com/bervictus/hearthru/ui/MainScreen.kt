@@ -1,5 +1,6 @@
 package com.bervictus.hearthru.ui
 
+import android.media.AudioDeviceInfo
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -50,10 +51,12 @@ import androidx.annotation.StringRes
 import com.bervictus.hearthru.R
 import com.bervictus.hearthru.model.AlertEvent
 import com.bervictus.hearthru.model.CategorySensitivityBias
+import com.bervictus.hearthru.model.CustomSoundProfile
 import com.bervictus.hearthru.model.EnvironmentProfile
 import com.bervictus.hearthru.model.ListeningStatus
 import com.bervictus.hearthru.model.MediaAlertBehavior
 import com.bervictus.hearthru.model.PassThroughGain
+import com.bervictus.hearthru.model.PassThroughMode
 import com.bervictus.hearthru.model.SoundCategory
 import com.bervictus.hearthru.model.ThemeMode
 import com.bervictus.hearthru.ui.components.AboutPrivacyCard
@@ -64,6 +67,7 @@ import com.bervictus.hearthru.ui.components.AppearanceCard
 import com.bervictus.hearthru.ui.components.AutomationSettingsCard
 import com.bervictus.hearthru.ui.components.BatteryOptimizationCard
 import com.bervictus.hearthru.ui.components.CalibrationMonitorCard
+import com.bervictus.hearthru.ui.components.CustomSoundsCard
 import com.bervictus.hearthru.ui.components.HistoryTabContent
 import com.bervictus.hearthru.ui.components.ManualPassThroughBar
 import com.bervictus.hearthru.ui.components.MicSourceCard
@@ -117,6 +121,14 @@ fun MainScreen(
     onSetCalibrationMode: (Boolean) -> Unit,
     onSetAutoPassThrough: (Boolean) -> Unit,
     onSetPassThroughGain: (PassThroughGain) -> Unit,
+    onSetPassThroughMode: (PassThroughMode) -> Unit,
+    onSetFalseAlarmFilterEnabled: (Boolean) -> Unit,
+    onAddCustomSound: (CustomSoundProfile) -> Unit,
+    onToggleCustomSound: (String, Boolean) -> Unit,
+    onDeleteCustomSound: (String) -> Unit,
+    onMarkFalseAlarm: (String) -> Unit,
+    selectedMicDeviceInfoProvider: () -> AudioDeviceInfo?,
+    onPauseMonitoringForEnrollment: () -> Unit,
     onSetQuietHoursEnabled: (Boolean) -> Unit,
     onSetQuietHoursRange: (Int, Int) -> Unit,
     onSetHeadsetPromptEnabled: (Boolean) -> Unit,
@@ -278,12 +290,14 @@ fun MainScreen(
 
                 AppTab.HISTORY -> HistoryTabContent(
                     alerts = state.recentAlerts,
+                    onMarkFalseAlarm = onMarkFalseAlarm,
                     onDeleteAlert = onDeleteAlert,
                     onClearHistory = onClearHistory
                 )
 
                 AppTab.SETTINGS -> SettingsTabContent(
                     state = state,
+                    hasAudioPermission = !needsAudioPermission,
                     isBatteryUnrestricted = isBatteryUnrestricted,
                     onSetThemeMode = onSetThemeMode,
                     onSetUseDynamicColor = onSetUseDynamicColor,
@@ -291,11 +305,18 @@ fun MainScreen(
                     onSetMediaAlertBehavior = onSetMediaAlertBehavior,
                     onSelectMic = onSelectMic,
                     onSensitivityChange = onSensitivityChange,
+                    onSetFalseAlarmFilterEnabled = onSetFalseAlarmFilterEnabled,
                     onSetCategoryBias = onSetCategoryBias,
                     onResetCategoryBiases = onResetCategoryBiases,
                     onSetCalibrationMode = onSetCalibrationMode,
                     onSetAutoPassThrough = onSetAutoPassThrough,
                     onSetPassThroughGain = onSetPassThroughGain,
+                    onSetPassThroughMode = onSetPassThroughMode,
+                    onAddCustomSound = onAddCustomSound,
+                    onToggleCustomSound = onToggleCustomSound,
+                    onDeleteCustomSound = onDeleteCustomSound,
+                    selectedMicDeviceInfoProvider = selectedMicDeviceInfoProvider,
+                    onPauseMonitoringForEnrollment = onPauseMonitoringForEnrollment,
                     onSetQuietHoursEnabled = onSetQuietHoursEnabled,
                     onSetQuietHoursRange = onSetQuietHoursRange,
                     onSetHeadsetPromptEnabled = onSetHeadsetPromptEnabled,
@@ -459,7 +480,8 @@ private fun LatestAlertPeekRow(
             Text(
                 text = if (latestAlert != null) {
                     val time = timeFormatter.format(Date(latestAlert.timestampMs))
-                    val catName = stringResource(latestAlert.category.displayNameRes)
+                    val catName = latestAlert.customSoundName?.takeIf { it.isNotBlank() }
+                        ?: stringResource(latestAlert.category.displayNameRes)
                     if (latestAlert.isTest) {
                         stringResource(R.string.peek_latest_test, catName, time)
                     } else {
@@ -487,6 +509,7 @@ private fun LatestAlertPeekRow(
 @Composable
 private fun SettingsTabContent(
     state: MainUiState,
+    hasAudioPermission: Boolean,
     isBatteryUnrestricted: Boolean,
     onSetThemeMode: (ThemeMode) -> Unit,
     onSetUseDynamicColor: (Boolean) -> Unit,
@@ -494,11 +517,18 @@ private fun SettingsTabContent(
     onSetMediaAlertBehavior: (MediaAlertBehavior) -> Unit,
     onSelectMic: (Int?) -> Unit,
     onSensitivityChange: (Float) -> Unit,
+    onSetFalseAlarmFilterEnabled: (Boolean) -> Unit,
     onSetCategoryBias: (SoundCategory, CategorySensitivityBias) -> Unit,
     onResetCategoryBiases: () -> Unit,
     onSetCalibrationMode: (Boolean) -> Unit,
     onSetAutoPassThrough: (Boolean) -> Unit,
     onSetPassThroughGain: (PassThroughGain) -> Unit,
+    onSetPassThroughMode: (PassThroughMode) -> Unit,
+    onAddCustomSound: (CustomSoundProfile) -> Unit,
+    onToggleCustomSound: (String, Boolean) -> Unit,
+    onDeleteCustomSound: (String) -> Unit,
+    selectedMicDeviceInfoProvider: () -> AudioDeviceInfo?,
+    onPauseMonitoringForEnrollment: () -> Unit,
     onSetQuietHoursEnabled: (Boolean) -> Unit,
     onSetQuietHoursRange: (Int, Int) -> Unit,
     onSetHeadsetPromptEnabled: (Boolean) -> Unit,
@@ -550,9 +580,23 @@ private fun SettingsTabContent(
             SensitivityCard(
                 sensitivity = state.settings.sensitivity,
                 categoryBiases = state.settings.categoryBiases,
+                falseAlarmFilterEnabled = state.settings.falseAlarmFilterEnabled,
                 onSensitivityChange = onSensitivityChange,
+                onSetFalseAlarmFilterEnabled = onSetFalseAlarmFilterEnabled,
                 onSetCategoryBias = onSetCategoryBias,
                 onResetCategoryBiases = onResetCategoryBiases
+            )
+        }
+
+        item(key = "custom_sounds") {
+            CustomSoundsCard(
+                customSounds = state.settings.customSounds,
+                hasAudioPermission = hasAudioPermission,
+                selectedMicDeviceInfoProvider = selectedMicDeviceInfoProvider,
+                onPauseMonitoringForEnrollment = onPauseMonitoringForEnrollment,
+                onAddCustomSound = onAddCustomSound,
+                onToggleCustomSound = onToggleCustomSound,
+                onDeleteCustomSound = onDeleteCustomSound
             )
         }
 
@@ -570,8 +614,10 @@ private fun SettingsTabContent(
             PassThroughSettingsCard(
                 autoPassThrough = state.settings.autoPassThroughOnAlert,
                 passThroughGain = state.settings.passThroughGain,
+                passThroughMode = state.settings.passThroughMode,
                 onSetAutoPassThrough = onSetAutoPassThrough,
-                onSetPassThroughGain = onSetPassThroughGain
+                onSetPassThroughGain = onSetPassThroughGain,
+                onSetPassThroughMode = onSetPassThroughMode
             )
         }
 

@@ -221,6 +221,20 @@ class MainActivity : ComponentActivity() {
                     onSetCalibrationMode = viewModel::setCalibrationMode,
                     onSetAutoPassThrough = viewModel::setAutoPassThrough,
                     onSetPassThroughGain = viewModel::setPassThroughGain,
+                    onSetPassThroughMode = viewModel::setPassThroughMode,
+                    onSetFalseAlarmFilterEnabled = viewModel::setFalseAlarmFilterEnabled,
+                    onAddCustomSound = viewModel::addCustomSound,
+                    onToggleCustomSound = viewModel::toggleCustomSound,
+                    onDeleteCustomSound = viewModel::deleteCustomSound,
+                    onMarkFalseAlarm = viewModel::markAlertFalseAlarm,
+                    selectedMicDeviceInfoProvider = {
+                        appContainer.audioDeviceMonitor.findInputDeviceInfo(state.settings.selectedMicDeviceId)
+                    },
+                    onPauseMonitoringForEnrollment = {
+                        if (serviceRunning || state.runtime.isPassThroughActive) {
+                            stopMonitorService()
+                        }
+                    },
                     onSetQuietHoursEnabled = viewModel::setQuietHoursEnabled,
                     onSetQuietHoursRange = viewModel::setQuietHoursRange,
                     onSetHeadsetPromptEnabled = viewModel::setHeadsetPromptEnabled,
