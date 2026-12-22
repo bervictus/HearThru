@@ -1,0 +1,8 @@
+Primera versión:
+- 8 categorías de sonido sin conexión y 4 perfiles de entorno
+- Sonido ambiente en vivo (1.0x / 1.5x / 2.0x)
+- Control inteligente de multimedia (pausa y atenuación)
+- Sensibilidad por categoría, Horas de silencio y aplazamiento
+- Widget de pantalla de inicio y accesos rápidos
+- 5 idiomas (EN, TR, DE, FR, ES)
+- Procesamiento 100 % local sin rastreo

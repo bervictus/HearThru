@@ -1,0 +1,1 @@
+Detecta alertas y voces a tu alrededor mientras usas auriculares.

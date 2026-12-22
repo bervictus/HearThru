@@ -1,0 +1,26 @@
+Kulaklık takılıyken trafikteki kornaları, sirenleri, kapı zilini veya sana seslenenleri kaçırmaman için geliştirilen çevrimdışı ses uyarıcısı ve canlı ortam sesi aktarıcısı.
+
+HearThru, tüm ses analizini internet bağlantısı olmadan doğrudan cihazında yapar. Hiçbir ses kaydedilmez, saklanmaz veya dışarı gönderilmez.
+
+Öne çıkan özellikler:
+
+8 farklı ses kategorisi
+Araba kornası, siren ve alarm, cam kırılması, insan seslenmesi, bebek ağlaması, köpek havlaması, kapı zili ve ev cihazı uyarılarını ayrı ayrı açıp kapatabilirsin.
+
+Canlı ortam sesi aktarımı (Pass-Through)
+Bir uyarı algılandığında veya tek dokunuşla çevreni duymak istediğinde, mikrofon sesi yüksek geçiren filtre ve yumuşak sınırlayıcıyla kulaklığına canlı aktarılır. 1.0x, 1.5x veya 2.0x netlik seviyesi seçebilirsin.
+
+Akıllı medya ve uyarı kontrolü
+Uyarı anında müziğini otomatik duraklatıp devam ettirebilir, kısabilir veya elle başlatmak üzere durdurabilirsin. Titreşim, sesli okuma (TTS), zil sesi ve kritik durumlarda arka LED flaş desteği sunar.
+
+Ortam profilleri ve hassas ayar
+Sokak, Ev, Ofis ve Özel profillerle hızlıca geçiş yap. Genel hassasiyeti kaydırıcıyla veya her ses kategorisi için ayrı ayrı (Sıkı, Normal, Hassas) ayarlayabilirsin.
+
+Arka plan otomasyonu
+Ekran kapalıyken bile kesintisiz dinleme, yalnızca kulaklık takılıyken çalışma, arama sırasında otomatik bekleme, Sessiz Saatler zamanlaması ve tek dokunuşla 15 dk / 30 dk / 1 sa erteleme.
+
+Hızlı erişim
+Ana ekran widget'ı (2x2 ve 4x2), iki Hızlı Ayarlar kutucuğu (Dinleme ve Çevreyi Duy), uyarı geçmişi ve CSV dışa aktarma.
+
+Gizlilik:
+HearThru v1.0.0 tamamen ücretsiz, reklamsız ve internetsiz çalışır. INTERNET izni istemez. Tüm ayarların ve son 50 uyarı kaydı yalnızca telefonunda tutulur.

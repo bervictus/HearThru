@@ -1,0 +1,26 @@
+Stay aware of horns, sirens, doorbells, and people calling you while listening with headphones. HearThru is an offline ambient sound detector and live pass-through utility built to run reliably on your device.
+
+All audio processing happens locally with no internet permission required. Audio is never recorded, stored, or sent anywhere.
+
+Key features:
+
+8 sound categories
+Toggle car horns, sirens and alarms, glass breaking, human calling, baby crying, dog barking, doorbells, and appliance alerts individually.
+
+Live ambient pass-through
+Automatically hear your surroundings for a few seconds after an alert, or toggle pass-through manually anytime. Includes a high-pass wind filter, soft peak limiter, and 1.0x, 1.5x, or 2.0x gain presets.
+
+Smart media and alert actions
+Automatically pause and resume media, duck volume for non-critical sounds, or pause until you resume manually. Combine haptic vibration patterns, custom ringtones, optional voice readout (TTS), and rear LED flash alerts for critical sounds.
+
+Environment profiles and fine-tuning
+Switch quickly between Street, Home, Office, and Custom profiles. Tune overall sensitivity with a slider or adjust each category separately (Strict, Normal, Sensitive).
+
+Background automation
+Runs reliably with the screen off via a persistent notification. Supports headset-only standby, automatic pause during calls, scheduled Quiet Hours, and quick 15m / 30m / 1h snooze.
+
+Quick controls
+Includes a responsive home-screen widget (2x2 and 4x2), two Quick Settings tiles (Monitoring and Hear Around), searchable alert history, and CSV export.
+
+Privacy first:
+HearThru v1.0.0 is free, ad-free, and fully offline with no INTERNET permission. Your preferences and the latest 50 alert entries stay strictly on your phone.

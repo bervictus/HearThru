@@ -1,0 +1,26 @@
+Escucha bocinas, sirenas, timbres o a alguien llamándote incluso con auriculares puestos. HearThru es un detector de sonidos ambientales sin conexión con sonido ambiente en vivo (Pass-Through) que funciona totalmente en tu dispositivo.
+
+Todo el procesamiento de audio ocurre localmente y sin permiso de Internet. Nunca se graba, guarda ni envía ningún audio.
+
+Características principales:
+
+8 categorías de sonido
+Activa o desactiva por separado bocinas, sirenas y alarmas, rotura de cristales, voces humanas, llanto de bebé, ladridos, timbres y alertas de electrodomésticos.
+
+Sonido ambiente en vivo (Pass-Through)
+Escucha tu entorno automáticamente tras una alerta o de forma manual en cualquier momento. Incluye filtro paso alto, limitador suave y tres niveles de ganancia (1.0x, 1.5x, 2.0x).
+
+Control inteligente de multimedia y alertas
+Pausa y reanuda la música automáticamente, atenúa el volumen en avisos secundarios o mantén la pausa manual. Combina vibración, tono personalizado, lectura por voz (TTS) y flash LED para alertas críticas.
+
+Perfiles de entorno y ajuste fino
+Cambia rápido entre Calle, Casa, Oficina y Personalizado. Ajusta la sensibilidad general o por categoría (Estricto, Normal, Sensible).
+
+Automatización en segundo plano
+Funciona con la pantalla apagada mediante una notificación persistente. Incluye modo solo con auriculares, pausa automática en llamadas, Horas de silencio programables y aplazamiento rápido (15 min / 30 min / 1 h).
+
+Acceso rápido
+Widget para la pantalla de inicio (2x2 y 4x2), dos accesos rápidos en ajustes, historial de alertas y exportación CSV.
+
+Privacidad:
+HearThru v1.0.0 es gratis, sin anuncios y funciona 100 % sin conexión (sin permiso INTERNET). Tus ajustes y las últimas 50 alertas permanecen solo en tu teléfono.

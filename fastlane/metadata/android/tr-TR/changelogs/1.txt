@@ -1,0 +1,8 @@
+İlk sürüm yayında:
+- 8 çevrimdışı ses kategorisi ve 4 ortam profili
+- Canlı ortam sesi aktarımı (1.0x / 1.5x / 2.0x)
+- Akıllı medya duraklatma ve kısma
+- Kategori bazlı hassasiyet ayarı, sessiz saatler ve erteleme
+- Ana ekran widget'ı ve Hızlı Ayarlar kutucukları
+- 5 dil desteği (TR, EN, DE, FR, ES)
+- %100 çevrimdışı, reklamsız ve veri toplamayan yapı

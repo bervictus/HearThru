@@ -1,0 +1,17 @@
+# Keystore & local secrets
+keystore/
+keystore.properties
+*.jks
+*.keystore
+local.properties
+
+# Gradle, Kotlin & build outputs
+.gradle/
+.kotlin/
+build/
+app/build/
+.cxx/
+
+# IDE files
+.idea/
+*.iml

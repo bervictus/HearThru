@@ -1,0 +1,8 @@
+Initial release:
+- 8 offline sound categories and 4 environment profiles
+- Live ambient pass-through (1.0x / 1.5x / 2.0x)
+- Smart media pause and ducking policies
+- Per-category sensitivity tuning, Quiet Hours, and quick snooze
+- Responsive home-screen widget and Quick Settings tiles
+- 5 languages (EN, TR, DE, FR, ES)
+- 100% on-device processing with zero tracking

@@ -1,0 +1,26 @@
+Höre Hupen, Sirenen, Türklingeln oder Rufe rechtzeitig, auch wenn du Kopfhörer trägst. HearThru ist ein Offline-Umgebungsklangmelder mit Live-Durchhörfunktion (Pass-Through), der vollständig auf deinem Gerät läuft.
+
+Die gesamte Audioanalyse erfolgt lokal ohne Internetberechtigung. Es werden keine Audiodaten aufgezeichnet, gespeichert oder übertragen.
+
+Wichtige Funktionen:
+
+8 Geräuschkategorien
+Aktiviere Autohupen, Sirenen und Alarme, Glasbruch, Rufen, Babygeschrei, Hundegebell, Türklingeln und Gerätewarntöne einzeln.
+
+Live-Pass-Through
+Höre nach einem Alarm oder jederzeit manuell deine Umgebung direkt im Kopfhörer. Mit Hochpassfilter, weichem Limiter und drei Verstärkungsstufen (1.0x, 1.5x, 2.0x).
+
+Intelligente Medien- und Warnsteuerung
+Medien automatisch pausieren und fortsetzen, bei weniger kritischen Geräuschen absenken oder manuell pausiert lassen. Mit Vibrationsmustern, eigenem Klingelton, optionaler Sprachausgabe (TTS) und LED-Blitz für kritische Warnungen.
+
+Umgebungsprofile und Feinabstimmung
+Wechsle schnell zwischen Straße, Zuhause, Büro und Benutzerdefiniert. Passe die Gesamtempfindlichkeit oder jede Kategorie einzeln an (Streng, Normal, Empfindlich).
+
+Automatisierung im Hintergrund
+Zuverlässiger Betrieb bei ausgeschaltetem Bildschirm mit dauerhafter Benachrichtigung. Mit Nur-Kopfhörer-Modus, automatischer Pause bei Anrufen, Ruhezeiten und Schlummerfunktion (15 Min. / 30 Min. / 1 Std.).
+
+Schnellzugriff
+Startbildschirm-Widget (2x2 und 4x2), zwei Schnelleinstellungs-Kacheln, Alarmverlauf und CSV-Export.
+
+Datenschutz:
+HearThru v1.0.0 ist kostenlos, werbefrei und arbeitet ohne INTERNET-Berechtigung. Alle Einstellungen und die letzten 50 Einträge bleiben auf deinem Gerät.

@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Navigation Tabs -->
+    <string name="app_name">HearThru</string>
+    <string name="tab_radar">Radar</string>
+    <string name="tab_radar_title">HEARTHRU</string>
+    <string name="tab_history">Geçmiş</string>
+    <string name="tab_history_title">GEÇMİŞ</string>
+    <string name="tab_settings">Ayarlar</string>
+    <string name="tab_settings_title">AYARLAR</string>
+
+    <!-- Urgency Badges -->
+    <string name="urgency_critical">ACİL</string>
+    <string name="urgency_attention">DİKKAT</string>
+    <string name="urgency_info">BİLGİ</string>
+
+    <!-- Sound Categories -->
+    <string name="cat_car_horn_name">Korna</string>
+    <string name="cat_car_horn_desc">Araç, kamyon, tren kornası ve zil</string>
+    <string name="cat_car_horn_tts">Korna çalıyor</string>
+
+    <string name="cat_siren_name">Siren</string>
+    <string name="cat_siren_desc">Ambulans, polis, itfaiye ve alarm</string>
+    <string name="cat_siren_tts">Siren sesi</string>
+
+    <string name="cat_glass_break_name">Cam &amp; Çarpışma</string>
+    <string name="cat_glass_break_desc">Cam kırılması, çarpma ve darbe</string>
+    <string name="cat_glass_break_tts">Cam kırılması veya çarpma sesi</string>
+
+    <string name="cat_human_calling_name">Seslenme</string>
+    <string name="cat_human_calling_desc">Bağırma, seslenme ve yakın yüksek konuşma</string>
+    <string name="cat_human_calling_tts">Biri sesleniyor</string>
+
+    <string name="cat_baby_cry_name">Bebek Ağlaması</string>
+    <string name="cat_baby_cry_desc">Bebek veya çocuk ağlaması</string>
+    <string name="cat_baby_cry_tts">Bebek ağlıyor</string>
+
+    <string name="cat_dog_bark_name">Köpek</string>
+    <string name="cat_dog_bark_desc">Havlama, hırlama ve köpek sesi</string>
+    <string name="cat_dog_bark_tts">Köpek havlıyor</string>
+
+    <string name="cat_doorbell_name">Kapı Zili</string>
+    <string name="cat_doorbell_desc">Kapı zili, ding-dong ve kapı çalma</string>
+    <string name="cat_doorbell_tts">Kapı zili çalıyor</string>
+
+    <string name="cat_appliance_alert_name">Ev Aleti</string>
+    <string name="cat_appliance_alert_desc">Çaydanlık, mikrodalga, bip ve telefon zili</string>
+    <string name="cat_appliance_alert_tts">Ev aleti veya telefon çalıyor</string>
+
+    <!-- Environment Profiles -->
+    <string name="profile_street_name">Sokak</string>
+    <string name="profile_street_tag">SOKAK</string>
+    <string name="profile_home_name">Ev</string>
+    <string name="profile_home_tag">EV</string>
+    <string name="profile_office_name">Ofis</string>
+    <string name="profile_office_tag">OFİS</string>
+    <string name="profile_custom_name">Özel</string>
+    <string name="profile_custom_tag">ÖZEL</string>
+
+    <!-- Status Badges -->
+    <string name="status_alert">UYARI</string>
+    <string name="status_live">CANLI</string>
+    <string name="status_standby">BEKLE</string>
+    <string name="status_error">HATA</string>
+    <string name="status_idle">PASİF</string>
+
+    <!-- Radar Tab & Active Alert -->
+    <string name="radar_headline_listening">Dinleniyor</string>
+    <string name="radar_headline_standby">Kulaklık bekleniyor</string>
+    <string name="radar_headline_alert">Ses algılandı</string>
+    <string name="radar_headline_error">Dinleme durdu</string>
+    <string name="radar_headline_idle">Koruma kapalı</string>
+
+    <string name="radar_btn_active">AKTİF</string>
+    <string name="radar_btn_standby">BEKLE</string>
+    <string name="radar_btn_alert">UYARI</string>
+    <string name="radar_btn_retry">TEKRAR</string>
+    <string name="radar_btn_start">BAŞLAT</string>
+
+    <string name="radar_ready">HAZIR</string>
+    <string name="radar_telemetry_format">%1$s  •  16 kHz  •  %%%2$d EŞİK</string>
+    <string name="radar_db_format">%1$d dBFS</string>
+    <string name="radar_headset_connected_fallback">BAĞLI</string>
+    <string name="radar_headset_none">KULAKLIK YOK</string>
+    <string name="radar_mic_builtin_tag">DAHİLİ</string>
+    <string name="radar_mic_bt_tag">BT MİK</string>
+    <string name="action_test">TEST</string>
+
+    <string name="alert_kicker_test">TEST • %1$s</string>
+    <string name="alert_kicker_real">%1$s UYARI</string>
+    <string name="alert_confidence_format">%%%1$d EŞLEŞME</string>
+    <string name="alert_countdown_auto">Müzik %1$.1f sn sonra devam eder</string>
+    <string name="alert_countdown_manual">Müzik durdu • Kendin başlat</string>
+    <string name="action_silence_upper">SUSTUR</string>
+
+    <string name="section_quick_filters">HIZLI FİLTRELER</string>
+    <string name="peek_latest_test">Son test: %1$s  •  %2$s</string>
+    <string name="peek_latest_alert">Son uyarı: %1$s  •  %2$s</string>
+    <string name="peek_empty">Henüz kayıt yok</string>
+
+    <!-- Permissions -->
+    <string name="permission_title">İzin Gerekli</string>
+    <string name="permission_desc_both">Çevre seslerini duymak ve bildirim almak için mikrofon ile bildirim izni ver</string>
+    <string name="permission_desc_audio">Çevre seslerini dinlemek için mikrofon izni ver</string>
+    <string name="permission_desc_notification">Uyarıları ekranda görmek için bildirim izni ver</string>
+    <string name="permission_action">İzin Ver</string>
+
+    <!-- Settings: Appearance -->
+    <string name="section_appearance">GÖRÜNÜM</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="theme_light">Açık</string>
+    <string name="appearance_dynamic_title">Duvar Kağıdı Renkleri</string>
+    <string name="appearance_dynamic_desc">Kapalıyken varsayılan turuncu tema görünür</string>
+
+    <!-- Settings: Headset & Microphone -->
+    <string name="headset_connected_fallback">Kulaklık bağlı</string>
+    <string name="headset_none">Kulaklık yok</string>
+    <string name="headset_smart_on">Kulaklık takılınca aç</string>
+    <string name="headset_smart_off">Her zaman dinle</string>
+    <string name="media_auto_value">4 sn</string>
+    <string name="media_manual_value">Manuel</string>
+    <string name="media_auto_label">Oto devam</string>
+    <string name="media_manual_label">Duraklat</string>
+
+    <string name="section_mic_source">MİKROFON KAYNAĞI</string>
+    <string name="mic_count_format">%1$d kaynak</string>
+    <string name="mic_recommended">Önerilen</string>
+    <string name="mic_builtin_desc">Müzik kalitesini bozmaz</string>
+    <string name="mic_bt_warning_selected">Bluetooth mikrofon açıkken müzik kalitesi düşer. Temiz ses için telefon mikrofonunu seç.</string>
+    <string name="mic_bt_hint_available">Müzik kalitesi düşmesin diye telefon mikrofonunu seçili bırak</string>
+
+    <string name="mic_builtin_name">Telefon Dahili Mikrofonu</string>
+    <string name="mic_type_default">Varsayılan</string>
+    <string name="mic_type_builtin">Dahili</string>
+    <string name="mic_type_wired">Kablolu Kulaklık</string>
+    <string name="mic_type_bluetooth">Bluetooth</string>
+    <string name="mic_type_usb">USB</string>
+    <string name="mic_type_ble">Bluetooth LE</string>
+    <string name="mic_type_external">Harici Mikrofon</string>
+    <string name="headset_type_wired">Kablolu</string>
+    <string name="headset_type_bluetooth">Bluetooth</string>
+    <string name="headset_type_usb">USB</string>
+    <string name="headset_type_ble">Bluetooth LE</string>
+    <string name="headset_type_generic">Kulaklık</string>
+
+    <!-- Settings: Sensitivity & Live Analysis -->
+    <string name="section_sensitivity">ALGILAMA HASSASİYETİ</string>
+    <string name="sensitivity_threshold_format">Algılama eşiği: %%%1$d</string>
+    <string name="percent_format">%%%1$d</string>
+    <string name="preset_low">Düşük</string>
+    <string name="preset_balanced">Dengeli</string>
+    <string name="preset_high">Yüksek</string>
+
+    <string name="section_live_analysis">CANLI ANALİZ</string>
+    <string name="live_analysis_subtitle">Anlık ses etiketleri ve desibel</string>
+    <string name="metric_rms">RMS</string>
+    <string name="metric_threshold">EŞİK</string>
+    <string name="metric_speech">KONUŞMA</string>
+    <string name="metric_db_placeholder">-- dBFS</string>
+    <string name="live_analysis_start_hint">Anlık sonuçları görmek için dinlemeyi başlat</string>
+    <string name="live_analysis_waiting">Ses bekleniyor</string>
+
+    <!-- Settings: Outputs & Battery -->
+    <string name="section_alert_outputs">UYARI ÇIKTILARI</string>
+    <string name="output_vibration_title">Titreşim</string>
+    <string name="output_vibration_subtitle">Önem derecesine göre</string>
+    <string name="output_tts_title">Sesli Anons</string>
+    <string name="output_tts_subtitle">Duyulan sesi sesli okur</string>
+    <string name="output_state_on">Açık</string>
+    <string name="output_state_off">Kapalı</string>
+    <string name="output_ringtone_title">Uyarı Sesi</string>
+    <string name="action_change">Değiştir</string>
+    <string name="ringtone_default">Varsayılan Bildirim Sesi</string>
+    <string name="ringtone_selected_fallback">Seçili Uyarı Sesi</string>
+    <string name="ringtone_picker_title">Uyarı Sesi Seç</string>
+
+    <string name="battery_title">Pil Optimizasyonu</string>
+    <string name="battery_desc_unrestricted">Arka planda kesintisiz çalışır</string>
+    <string name="battery_desc_restricted">Arka planda kapanmaması için pil kısıtlamasını kaldır</string>
+    <string name="battery_ready">Hazır</string>
+    <string name="action_settings">Ayarlar</string>
+
+    <!-- History Tab -->
+    <string name="history_total_alerts">TOPLAM UYARI</string>
+    <string name="history_top_sound">EN SIK SES</string>
+    <string name="history_none">Yok</string>
+    <string name="history_count_format">%1$d kez</string>
+    <string name="history_filter_all">Tümü</string>
+    <string name="history_records_format">KAYITLAR (%1$d)</string>
+    <string name="action_clear">Temizle</string>
+    <string name="history_empty_all">Kayıt yok. Radar ekranından dinlemeyi başlat veya test et</string>
+    <string name="history_empty_filtered">Bu kategoride kayıt yok</string>
+    <string name="tag_test">TEST</string>
+    <string name="matched_loud_speech">Yakın/Yüksek Konuşma</string>
+    <string name="matched_test_alert">Test uyarısı</string>
+
+    <!-- Notifications & Quick Settings Tile -->
+    <string name="notification_channel_monitor_name">Arka Plan Ses Dinleme</string>
+    <string name="notification_channel_monitor_desc">Dinleme açıkken gösterilen sabit bildirim</string>
+    <string name="notification_channel_alert_name">Ses Uyarıları</string>
+    <string name="notification_channel_alert_desc">Çevre sesleri algılandığında gelen öncelikli uyarılar</string>
+    <string name="action_stop">Durdur</string>
+    <string name="action_dismiss">Sustur</string>
+
+    <string name="notif_monitor_title_listening">Dinleme açık</string>
+    <string name="notif_monitor_title_standby">Kulaklık bekleniyor</string>
+    <string name="notif_monitor_title_alert">Ses algılandı</string>
+    <string name="notif_monitor_title_error">Dinleme durdu</string>
+    <string name="notif_monitor_subtitle_mic">Mikrofon: %1$s</string>
+    <string name="notif_monitor_subtitle_mic_headset">Mikrofon: %1$s • %2$s</string>
+    <string name="notif_monitor_subtitle_standby">Kulaklık takınca dinleme başlar</string>
+    <string name="notif_monitor_subtitle_alert">Etrafını kontrol et</string>
+    <string name="notif_monitor_subtitle_error">Uygulamayı açıp tekrar dene</string>
+    <string name="notif_monitor_subtitle_idle">Hazır</string>
+
+    <string name="notif_alert_title_test">Test: %1$s</string>
+    <string name="notif_alert_title_real">%1$s duyuldu</string>
+    <string name="notif_alert_body_format">%1$s • %%%2$d eşleşme</string>
+
+    <string name="tile_subtitle_listening">Dinliyor</string>
+    <string name="tile_subtitle_standby">Kulaklık bekleniyor</string>
+    <string name="tile_subtitle_alert">Uyarı</string>
+    <string name="tile_subtitle_error">Hata</string>
+    <string name="tile_subtitle_idle">Kapalı</string>
+
+    <!-- Errors -->
+    <string name="error_mic_buffer">Mikrofon açılamadı. Başka bir uygulama kullanıyor olabilir, kapatıp tekrar dene.</string>
+    <string name="error_mic_permission">Mikrofon izni kapalı. Ayarlardan izin verip tekrar dene.</string>
+    <string name="error_mic_init">Mikrofon açılamadı. Kulaklığı çıkarıp tak veya tekrar dene.</string>
+    <string name="error_mic_hardware">Mikrofon kullanılamıyor. Uygulamayı kapatıp tekrar dene.</string>
+    <string name="error_record_start">Dinleme başlatılamadı. Tekrar dene.</string>
+    <string name="error_classifier_runtime">Ses analizi kesintiye uğradı. Dinlemeyi kapatıp tekrar başlat.</string>
+    <string name="error_model_load">Ses tanıma motoru başlatılamadı. Uygulamayı yeniden aç.</string>
+    <string name="error_service_no_permission">Mikrofon izni olmadan dinleme başlamaz. İzin verip tekrar dene.</string>
+
+    <!-- Call Standby -->
+    <string name="radar_headline_in_call">Arama sürüyor</string>
+    <string name="notif_monitor_title_in_call">Arama sırasında duraklatıldı</string>
+    <string name="notif_monitor_subtitle_in_call">Arama bitince dinleme devam eder</string>
+    <string name="tile_subtitle_in_call">Aramada</string>
+
+    <!-- Clean Sound Sub-Labels -->
+    <string name="label_car_horn">Araç kornası</string>
+    <string name="label_truck_horn">Kamyon kornası</string>
+    <string name="label_train_horn">Tren kornası</string>
+    <string name="label_bike_bell">Bisiklet zili</string>
+    <string name="label_horn_blast">Korna</string>
+    <string name="label_ambulance_siren">Ambulans sireni</string>
+    <string name="label_police_siren">Polis sireni</string>
+    <string name="label_fire_truck_siren">İtfaiye sireni</string>
+    <string name="label_smoke_alarm">Duman alarmı</string>
+    <string name="label_fire_alarm">Yangın alarmı</string>
+    <string name="label_emergency_siren">Acil siren</string>
+    <string name="label_alarm_sound">Alarm</string>
+    <string name="label_breaking_glass">Cam kırılması</string>
+    <string name="label_impact_crash">Çarpma sesi</string>
+    <string name="label_shouting">Bağırma</string>
+    <string name="label_screaming">Çığlık</string>
+    <string name="label_baby_crying">Bebek ağlaması</string>
+    <string name="label_dog_barking">Köpek havlaması</string>
+    <string name="label_dog_growling">Köpek hırlaması</string>
+    <string name="label_dog_howling">Köpek uluması</string>
+    <string name="label_doorbell">Kapı zili</string>
+    <string name="label_door_knock">Kapı çalma</string>
+    <string name="label_microwave">Mikrodalga</string>
+    <string name="label_kettle_boiling">Çaydanlık veya kaynama</string>
+    <string name="label_phone_ringing">Telefon zili</string>
+    <string name="label_running_water">Akan su</string>
+    <string name="label_device_beep">Cihaz uyarısı</string>
+
+    <!-- Live Ambient Pass-Through -->
+    <string name="section_pass_through">CANLI ŞEFFAFLIK</string>
+    <string name="pass_through_auto_title">Uyarıda çevreyi duy</string>
+    <string name="pass_through_auto_desc">Uyarıdan sonra 5 sn çevreyi kulaklığa verir</string>
+    <string name="pass_through_gain_label">Ses yükseltme</string>
+    <string name="pass_through_limiter_hint">Yumuşak sınırlayıcı ani yüksek sesleri dengeler</string>
+    <string name="pass_through_btn_title">Çevreyi Duy</string>
+    <string name="pass_through_btn_active">CANLI • %1$s</string>
+    <string name="pass_through_btn_need_headset">Kulaklık tak</string>
+    <string name="pass_through_btn_ready">Dokunup dinle</string>
+    <string name="pass_through_alert_live">Çevre sesi canlı • %1$.1f sn</string>
+    <string name="action_extend_5s">+5 sn</string>
+    <string name="notif_monitor_title_passthrough">Çevre dinleniyor</string>
+    <string name="notif_monitor_subtitle_passthrough">Mikrofon sesi kulaklığa aktarılıyor</string>
+    <string name="error_passthrough_no_headset">Çevreyi duymak için kulaklık tak.</string>
+    <string name="error_passthrough_start">Canlı ses aktarımı başlatılamadı. Tekrar dene.</string>
+
+    <!-- Home Screen Widget -->
+    <string name="widget_description">Hızlı dinleme, Çevreyi Duy ve profil kontrolleri</string>
+    <string name="widget_btn_listen">Dinleme</string>
+    <string name="widget_btn_hear">Çevre</string>
+    <string name="widget_status_on">AÇIK</string>
+    <string name="widget_status_off">KAPALI</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_step_format">%1$02d / %2$02d</string>
+    <string name="onboarding_skip">Geç</string>
+    <string name="onboarding_back">Geri</string>
+    <string name="onboarding_next">Devam Et</string>
+    <string name="onboarding_finish">Kullanmaya Başla</string>
+    <string name="onboarding_welcome_title">Kulaklığın takılıyken çevreni kaçırma</string>
+    <string name="onboarding_welcome_desc">Korna, siren, kapı zili ve seslenmeleri cihazında algılar. Ses verisi telefonundan çıkmaz.</string>
+    <string name="onboarding_profile_prompt">BAŞLANGIÇ PROFİLİNİ SEÇ</string>
+    <string name="onboarding_perm_title">Mikrofon ve bildirim izni ver</string>
+    <string name="onboarding_perm_desc">Çevre seslerini dinlemek için mikrofon, ekran kapalıyken uyarmak için bildirim izni gerekir.</string>
+    <string name="onboarding_perm_mic_title">Mikrofon</string>
+    <string name="onboarding_perm_mic_desc">Ses algılama ve Çevreyi Duy için gerekli</string>
+    <string name="onboarding_perm_notif_title">Bildirimler</string>
+    <string name="onboarding_perm_notif_desc">Uyarıları ve dinleme durumunu gösterir</string>
+    <string name="onboarding_perm_granted">VERİLDİ</string>
+    <string name="onboarding_perm_needed">GEREKLİ</string>
+    <string name="onboarding_perm_recommended">ÖNERİLEN</string>
+    <string name="onboarding_perm_grant_cta">İzinleri Ver</string>
+    <string name="onboarding_battery_title">Ekran kapalıyken kesintisiz dinle</string>
+    <string name="onboarding_battery_desc">Bazı telefonlar arka plan uygulamalarını kapatır. Pil ayarını Kısıtlamasız yapmak kopmaları önler.</string>
+    <string name="onboarding_battery_skip">Şimdilik Geç</string>
+
+    <!-- Per-Category Sensitivity & History Upgrades -->
+    <string name="bias_strict">Sakin</string>
+    <string name="bias_normal">Normal</string>
+    <string name="bias_sensitive">Hassas</string>
+    <string name="sensitivity_fine_tune_title">Kategori ince ayarı</string>
+    <string name="sensitivity_fine_tune_custom_count">%1$d özel</string>
+    <string name="sensitivity_fine_tune_default">Tümü normal</string>
+    <string name="action_reset">Sıfırla</string>
+    <string name="history_hide_tests">Testleri gizle</string>
+    <string name="history_last_24h_format">Son 24s: %1$d</string>
+    <string name="action_delete_record">Kaydı sil</string>
+
+    <!-- Quiet Hours & Smart Automation -->
+    <string name="section_automation">OTOMASYON</string>
+    <string name="quiet_hours_title">Sessiz saatler</string>
+    <string name="quiet_hours_desc">Bu saatlerde dinlemeyi otomatik duraklatır</string>
+    <string name="quiet_hours_start">BAŞLANGIÇ</string>
+    <string name="quiet_hours_end">BİTİŞ</string>
+    <string name="quiet_hours_active_now">Şu an aktif</string>
+    <string name="headset_prompt_title">Kulaklık bağlandı bildirimi</string>
+    <string name="headset_prompt_desc">Kulaklık takınca hızlı başlatma bildirimi gösterir</string>
+    <string name="radar_headline_quiet">Sessiz saatler</string>
+    <string name="notif_monitor_title_quiet">Sessiz saatte duraklatıldı</string>
+    <string name="notif_monitor_subtitle_quiet">Sessiz saat bitince dinleme devam eder</string>
+    <string name="tile_subtitle_quiet">Sessiz saat</string>
+    <string name="notification_channel_prompt_name">Hızlı Başlatma</string>
+    <string name="notification_channel_prompt_desc">Dinleme kapalıyken kulaklık takıldığında gösterilir</string>
+    <string name="notif_headset_prompt_title">Kulaklık bağlandı</string>
+    <string name="notif_headset_prompt_body">%1$s ile dinlemeyi başlat</string>
+    <string name="action_start_listening">Başlat</string>
+
+    <!-- About & Privacy -->
+    <string name="section_about_privacy">HAKKINDA VE GİZLİLİK</string>
+    <string name="about_version_format">Sürüm %1$s</string>
+    <string name="privacy_point_offline">Tüm ses analizi cihazda çalışır, buluta veri gitmez</string>
+    <string name="privacy_point_no_recording">Ses yalnızca anlık işlenir, asla kaydedilmez</string>
+    <string name="privacy_point_no_internet">İnternet izni kullanmaz</string>
+    <string name="action_replay_onboarding">Kurulumu Tekrar Gör</string>
+    <string name="about_engine_tag">CİHAZ İÇİ YZ</string>
+    <string name="about_privacy_badge">ÇEVRİMDIŞI</string>
+
+    <!-- Quick Snooze -->
+    <string name="snooze_label">Ertele</string>
+    <string name="snooze_15m">15 dk</string>
+    <string name="snooze_30m">30 dk</string>
+    <string name="snooze_1h">1 sa</string>
+    <string name="snooze_active_format">Ertelendi • %1$s</string>
+    <string name="action_resume_snooze">Devam Et</string>
+    <string name="action_snooze_30m">30 dk Ertele</string>
+    <string name="radar_headline_snoozed">Ertelendi</string>
+    <string name="notif_monitor_title_snoozed">Dinleme ertelendi</string>
+    <string name="notif_monitor_subtitle_snoozed">Süre bitince otomatik devam eder</string>
+    <string name="tile_subtitle_snoozed">Ertelendi</string>
+
+    <!-- Smart Media Ducking -->
+    <string name="media_duck_value">KIS</string>
+    <string name="media_duck_label">Akıllı kısma</string>
+
+    <!-- Flash Alert & History Export -->
+    <string name="output_flash_title">Flaş uyarısı</string>
+    <string name="output_flash_subtitle">Acil seslerde arka LED flaşı yakar</string>
+    <string name="action_share">Paylaş</string>
+    <string name="history_export_subject">HearThru Uyarı Geçmişi</string>
+    <string name="history_share_chooser">Uyarı geçmişini paylaş</string>
+</resources>

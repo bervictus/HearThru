@@ -1,0 +1,26 @@
+Repérez les klaxons, sirènes, sonnettes ou personnes qui vous appellent tout en écoutant au casque. HearThru est un détecteur sonore hors ligne avec retour ambiant en direct (Pass-Through) fonctionnant entièrement sur votre appareil.
+
+Tout le traitement audio est effectué localement, sans autorisation Internet. Aucun son n'est enregistré, stocké ni envoyé.
+
+Fonctionnalités principales :
+
+8 catégories sonores
+Activez ou désactivez séparément les klaxons, sirènes et alarmes, bris de verre, appels humains, pleurs de bébé, aboiements, sonnettes et alertes d'appareils.
+
+Retour ambiant en direct (Pass-Through)
+Écoutez automatiquement votre environnement après une alerte ou manuellement à tout moment. Intègre un filtre passe-haut, un limiteur doux et trois niveaux de gain (1.0x, 1.5x, 2.0x).
+
+Contrôle intelligent des médias et alertes
+Mettez la musique en pause avec reprise automatique, baissez le volume pour les alertes secondaires ou laissez en pause manuellement. Vibrations distinctes, sonnerie personnalisée, lecture vocale (TTS) et flash LED pour les alertes critiques.
+
+Profils d'environnement et réglage fin
+Passez rapidement entre Rue, Maison, Bureau et Personnalisé. Ajustez la sensibilité globale ou par catégorie (Strict, Normal, Sensible).
+
+Automatisation en arrière-plan
+Fonctionne écran éteint grâce à une notification persistante. Veille automatique sans casque ou pendant un appel, Heures calmes programmables et pause rapide (15 min / 30 min / 1 h).
+
+Accès rapide
+Widget d'écran d'accueil (2x2 et 4x2), deux tuiles de paramètres rapides, historique des alertes et export CSV.
+
+Confidentialité :
+HearThru v1.0.0 est gratuit, sans publicité et 100 % hors ligne sans autorisation INTERNET. Vos préférences et les 50 dernières alertes restent sur votre téléphone.

@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Navigation Tabs -->
+    <string name="app_name">HearThru</string>
+    <string name="tab_radar">Radar</string>
+    <string name="tab_radar_title">HEARTHRU</string>
+    <string name="tab_history">Historial</string>
+    <string name="tab_history_title">HISTORIAL</string>
+    <string name="tab_settings">Ajustes</string>
+    <string name="tab_settings_title">AJUSTES</string>
+
+    <!-- Urgency Badges -->
+    <string name="urgency_critical">URGENTE</string>
+    <string name="urgency_attention">AVISO</string>
+    <string name="urgency_info">INFO</string>
+
+    <!-- Sound Categories -->
+    <string name="cat_car_horn_name">Claxon</string>
+    <string name="cat_car_horn_desc">Coche, camión, tren y timbre de bici</string>
+    <string name="cat_car_horn_tts">Claxon</string>
+
+    <string name="cat_siren_name">Sirena</string>
+    <string name="cat_siren_desc">Ambulancia, policía, bomberos y alarma</string>
+    <string name="cat_siren_tts">Sirena cerca</string>
+
+    <string name="cat_glass_break_name">Cristal</string>
+    <string name="cat_glass_break_desc">Cristales rotos, golpes y choques</string>
+    <string name="cat_glass_break_tts">Cristal roto o golpe</string>
+
+    <string name="cat_human_calling_name">Voz</string>
+    <string name="cat_human_calling_desc">Gritos, llamadas y voz fuerte cerca</string>
+    <string name="cat_human_calling_tts">Alguien te llama</string>
+
+    <string name="cat_baby_cry_name">Bebé</string>
+    <string name="cat_baby_cry_desc">Llanto de bebé o niño pequeño</string>
+    <string name="cat_baby_cry_tts">Llanto de bebé</string>
+
+    <string name="cat_dog_bark_name">Perro</string>
+    <string name="cat_dog_bark_desc">Ladridos, gruñidos y aullidos</string>
+    <string name="cat_dog_bark_tts">Perro ladrando</string>
+
+    <string name="cat_doorbell_name">Timbre</string>
+    <string name="cat_doorbell_desc">Timbre, ding-dong y golpes en puerta</string>
+    <string name="cat_doorbell_tts">Suena el timbre</string>
+
+    <string name="cat_appliance_alert_name">Hogar</string>
+    <string name="cat_appliance_alert_desc">Microondas, tetera, pitido y teléfono</string>
+    <string name="cat_appliance_alert_tts">Aviso en casa o teléfono</string>
+
+    <!-- Environment Profiles -->
+    <string name="profile_street_name">Calle</string>
+    <string name="profile_street_tag">CALLE</string>
+    <string name="profile_home_name">Casa</string>
+    <string name="profile_home_tag">CASA</string>
+    <string name="profile_office_name">Oficina</string>
+    <string name="profile_office_tag">OFICINA</string>
+    <string name="profile_custom_name">Propio</string>
+    <string name="profile_custom_tag">PROPIO</string>
+
+    <!-- Status Badges -->
+    <string name="status_alert">AVISO</string>
+    <string name="status_live">ACTIVO</string>
+    <string name="status_standby">ESPERA</string>
+    <string name="status_error">ERROR</string>
+    <string name="status_idle">OFF</string>
+
+    <!-- Radar Tab & Active Alert -->
+    <string name="radar_headline_listening">Escuchando</string>
+    <string name="radar_headline_standby">Esperando auriculares</string>
+    <string name="radar_headline_alert">Sonido detectado</string>
+    <string name="radar_headline_error">Escucha detenida</string>
+    <string name="radar_headline_idle">Protección apagada</string>
+
+    <string name="radar_btn_active">ACTIVO</string>
+    <string name="radar_btn_standby">ESPERA</string>
+    <string name="radar_btn_alert">AVISO</string>
+    <string name="radar_btn_retry">REINTENTAR</string>
+    <string name="radar_btn_start">INICIAR</string>
+
+    <string name="radar_ready">LISTO</string>
+    <string name="radar_telemetry_format">%1$s  •  16 kHz  •  %2$d%% UMBRAL</string>
+    <string name="radar_db_format">%1$d dBFS</string>
+    <string name="radar_headset_connected_fallback">CONECTADO</string>
+    <string name="radar_headset_none">SIN AURICULARES</string>
+    <string name="radar_mic_builtin_tag">MÓVIL</string>
+    <string name="radar_mic_bt_tag">MIC BT</string>
+    <string name="action_test">TEST</string>
+
+    <string name="alert_kicker_test">TEST • %1$s</string>
+    <string name="alert_kicker_real">AVISO %1$s</string>
+    <string name="alert_confidence_format">%1$d%% COINC.</string>
+    <string name="alert_countdown_auto">Música sigue en %1$.1f s</string>
+    <string name="alert_countdown_manual">Música en pausa • Reanuda tú</string>
+    <string name="action_silence_upper">SILENCIAR</string>
+
+    <string name="section_quick_filters">FILTROS RÁPIDOS</string>
+    <string name="peek_latest_test">Último test: %1$s  •  %2$s</string>
+    <string name="peek_latest_alert">Último aviso: %1$s  •  %2$s</string>
+    <string name="peek_empty">Sin avisos aún</string>
+
+    <!-- Permissions -->
+    <string name="permission_title">Permiso necesario</string>
+    <string name="permission_desc_both">Permite micro y notificaciones para recibir avisos</string>
+    <string name="permission_desc_audio">Permite el micrófono para escuchar a tu alrededor</string>
+    <string name="permission_desc_notification">Permite notificaciones para ver avisos en pantalla</string>
+    <string name="permission_action">Permitir</string>
+
+    <!-- Settings: Appearance -->
+    <string name="section_appearance">ASPECTO</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="theme_light">Claro</string>
+    <string name="appearance_dynamic_title">Colores del fondo</string>
+    <string name="appearance_dynamic_desc">Apagado: usa el tema naranja</string>
+
+    <!-- Settings: Headset & Microphone -->
+    <string name="headset_connected_fallback">Auriculares listos</string>
+    <string name="headset_none">Sin auriculares</string>
+    <string name="headset_smart_on">Auto al conectar</string>
+    <string name="headset_smart_off">Escuchar siempre</string>
+    <string name="media_auto_value">4 s</string>
+    <string name="media_manual_value">Manual</string>
+    <string name="media_auto_label">Auto seguir</string>
+    <string name="media_manual_label">Pausado</string>
+
+    <string name="section_mic_source">MICRÓFONO</string>
+    <string name="mic_count_format">%1$d fuentes</string>
+    <string name="mic_recommended">Ideal</string>
+    <string name="mic_builtin_desc">Mantiene la calidad musical</string>
+    <string name="mic_bt_warning_selected">El micro Bluetooth baja la calidad de audio. Usa el del móvil para sonido limpio.</string>
+    <string name="mic_bt_hint_available">Deja elegido el micro del móvil para no perder calidad</string>
+
+    <string name="mic_builtin_name">Micrófono del móvil</string>
+    <string name="mic_type_default">Por defecto</string>
+    <string name="mic_type_builtin">Interno</string>
+    <string name="mic_type_wired">Con cable</string>
+    <string name="mic_type_bluetooth">Bluetooth</string>
+    <string name="mic_type_usb">USB</string>
+    <string name="mic_type_ble">Bluetooth LE</string>
+    <string name="mic_type_external">Micro externo</string>
+    <string name="headset_type_wired">Cable</string>
+    <string name="headset_type_bluetooth">Bluetooth</string>
+    <string name="headset_type_usb">USB</string>
+    <string name="headset_type_ble">Bluetooth LE</string>
+    <string name="headset_type_generic">Auriculares</string>
+
+    <!-- Settings: Sensitivity & Live Analysis -->
+    <string name="section_sensitivity">SENSIBILIDAD</string>
+    <string name="sensitivity_threshold_format">Umbral de detección: %1$d%%</string>
+    <string name="percent_format">%1$d%%</string>
+    <string name="preset_low">Baja</string>
+    <string name="preset_balanced">Media</string>
+    <string name="preset_high">Alta</string>
+
+    <string name="section_live_analysis">MONITOR EN VIVO</string>
+    <string name="live_analysis_subtitle">Etiquetas y nivel en tiempo real</string>
+    <string name="metric_rms">RMS</string>
+    <string name="metric_threshold">UMBRAL</string>
+    <string name="metric_speech">VOZ</string>
+    <string name="metric_db_placeholder">-- dBFS</string>
+    <string name="live_analysis_start_hint">Inicia la escucha para ver valores</string>
+    <string name="live_analysis_waiting">Esperando sonido</string>
+
+    <!-- Settings: Outputs & Battery -->
+    <string name="section_alert_outputs">SALIDAS DE AVISO</string>
+    <string name="output_vibration_title">Vibración</string>
+    <string name="output_vibration_subtitle">Según urgencia</string>
+    <string name="output_tts_title">Aviso por voz</string>
+    <string name="output_tts_subtitle">Lee el sonido detectado</string>
+    <string name="output_state_on">Sí</string>
+    <string name="output_state_off">No</string>
+    <string name="output_ringtone_title">Tono de aviso</string>
+    <string name="action_change">Cambiar</string>
+    <string name="ringtone_default">Sonido de notificación</string>
+    <string name="ringtone_selected_fallback">Tono elegido</string>
+    <string name="ringtone_picker_title">Elegir tono</string>
+
+    <string name="battery_title">Batería</string>
+    <string name="battery_desc_unrestricted">Funciona sin límites en segundo plano</string>
+    <string name="battery_desc_restricted">Quita el límite para que Android no lo cierre</string>
+    <string name="battery_ready">Listo</string>
+    <string name="action_settings">Ajustes</string>
+
+    <!-- History Tab -->
+    <string name="history_total_alerts">TOTAL AVISOS</string>
+    <string name="history_top_sound">MÁS COMÚN</string>
+    <string name="history_none">Ninguno</string>
+    <string name="history_count_format">%1$d veces</string>
+    <string name="history_filter_all">Todos</string>
+    <string name="history_records_format">REGISTROS (%1$d)</string>
+    <string name="action_clear">Borrar</string>
+    <string name="history_empty_all">Sin registros. Inicia o prueba desde Radar</string>
+    <string name="history_empty_filtered">Sin registros en esta categoría</string>
+    <string name="tag_test">TEST</string>
+    <string name="matched_loud_speech">Voz fuerte cercana</string>
+    <string name="matched_test_alert">Aviso de prueba</string>
+
+    <!-- Notifications & Quick Settings Tile -->
+    <string name="notification_channel_monitor_name">Escucha en segundo plano</string>
+    <string name="notification_channel_monitor_desc">Visible mientras HearThru escucha</string>
+    <string name="notification_channel_alert_name">Alertas de sonido</string>
+    <string name="notification_channel_alert_desc">Avisos prioritarios al detectar un sonido</string>
+    <string name="action_stop">Parar</string>
+    <string name="action_dismiss">Silenciar</string>
+
+    <string name="notif_monitor_title_listening">Escuchando</string>
+    <string name="notif_monitor_title_standby">Esperando auriculares</string>
+    <string name="notif_monitor_title_alert">Sonido detectado</string>
+    <string name="notif_monitor_title_error">Escucha detenida</string>
+    <string name="notif_monitor_subtitle_mic">Micro: %1$s</string>
+    <string name="notif_monitor_subtitle_mic_headset">Micro: %1$s • %2$s</string>
+    <string name="notif_monitor_subtitle_standby">Empieza al conectar auriculares</string>
+    <string name="notif_monitor_subtitle_alert">Mira a tu alrededor</string>
+    <string name="notif_monitor_subtitle_error">Abre la app y reintenta</string>
+    <string name="notif_monitor_subtitle_idle">Listo</string>
+
+    <string name="notif_alert_title_test">Test: %1$s</string>
+    <string name="notif_alert_title_real">%1$s detectado</string>
+    <string name="notif_alert_body_format">%1$s • %2$d%% coinc.</string>
+
+    <string name="tile_subtitle_listening">Escuchando</string>
+    <string name="tile_subtitle_standby">Esperando auriculares</string>
+    <string name="tile_subtitle_alert">Aviso</string>
+    <string name="tile_subtitle_error">Error</string>
+    <string name="tile_subtitle_idle">Apagado</string>
+
+    <!-- Errors -->
+    <string name="error_mic_buffer">Micrófono ocupado. Cierra otras apps y reintenta.</string>
+    <string name="error_mic_permission">Acceso al micrófono desactivado. Actívalo en Ajustes.</string>
+    <string name="error_mic_init">No se pudo abrir el micrófono. Reconecta tus auriculares.</string>
+    <string name="error_mic_hardware">Micrófono no disponible. Cierra y abre la app.</string>
+    <string name="error_record_start">No se pudo iniciar la escucha. Reintenta.</string>
+    <string name="error_classifier_runtime">Análisis interrumpido. Detén e inicia de nuevo.</string>
+    <string name="error_model_load">El motor de audio falló. Abre la app otra vez.</string>
+    <string name="error_service_no_permission">Se necesita permiso de micrófono para escuchar.</string>
+
+    <!-- Call Standby -->
+    <string name="radar_headline_in_call">En llamada</string>
+    <string name="notif_monitor_title_in_call">En pausa por llamada</string>
+    <string name="notif_monitor_subtitle_in_call">Se reanuda al colgar</string>
+    <string name="tile_subtitle_in_call">En llamada</string>
+
+    <!-- Clean Sound Sub-Labels -->
+    <string name="label_car_horn">Claxon de coche</string>
+    <string name="label_truck_horn">Claxon de camión</string>
+    <string name="label_train_horn">Bocina de tren</string>
+    <string name="label_bike_bell">Timbre de bici</string>
+    <string name="label_horn_blast">Claxon</string>
+    <string name="label_ambulance_siren">Sirena ambulancia</string>
+    <string name="label_police_siren">Sirena policía</string>
+    <string name="label_fire_truck_siren">Sirena bomberos</string>
+    <string name="label_smoke_alarm">Detector de humo</string>
+    <string name="label_fire_alarm">Alarma incendios</string>
+    <string name="label_emergency_siren">Sirena emergencia</string>
+    <string name="label_alarm_sound">Alarma</string>
+    <string name="label_breaking_glass">Cristal roto</string>
+    <string name="label_impact_crash">Golpe o choque</string>
+    <string name="label_shouting">Gritos</string>
+    <string name="label_screaming">Alarido</string>
+    <string name="label_baby_crying">Llanto de bebé</string>
+    <string name="label_dog_barking">Ladridos</string>
+    <string name="label_dog_growling">Gruñidos</string>
+    <string name="label_dog_howling">Aullidos</string>
+    <string name="label_doorbell">Timbre</string>
+    <string name="label_door_knock">Golpes en puerta</string>
+    <string name="label_microwave">Microondas</string>
+    <string name="label_kettle_boiling">Tetera hirviendo</string>
+    <string name="label_phone_ringing">Teléfono</string>
+    <string name="label_running_water">Agua corriendo</string>
+    <string name="label_device_beep">Pitido de aviso</string>
+
+    <!-- Live Ambient Pass-Through -->
+    <string name="section_pass_through">TRANSPARENCIA</string>
+    <string name="pass_through_auto_title">Escucha auto en aviso</string>
+    <string name="pass_through_auto_desc">Transmite el entorno 5 s tras un aviso</string>
+    <string name="pass_through_gain_label">Refuerzo de voz</string>
+    <string name="pass_through_limiter_hint">El limitador suaviza picos fuertes</string>
+    <string name="pass_through_btn_title">Oír el entorno</string>
+    <string name="pass_through_btn_active">ACTIVO • %1$s</string>
+    <string name="pass_through_btn_need_headset">Conecta auriculares</string>
+    <string name="pass_through_btn_ready">Toca para oír</string>
+    <string name="pass_through_alert_live">Entorno en vivo • %1$.1f s</string>
+    <string name="action_extend_5s">+5 s</string>
+    <string name="notif_monitor_title_passthrough">Oyendo el entorno</string>
+    <string name="notif_monitor_subtitle_passthrough">Audio del micro en tus auriculares</string>
+    <string name="error_passthrough_no_headset">Conecta auriculares para oír el entorno.</string>
+    <string name="error_passthrough_start">No se pudo iniciar el audio en vivo. Reintenta.</string>
+
+    <!-- Home Screen Widget -->
+    <string name="widget_description">Control rápido de escucha, entorno y perfiles</string>
+    <string name="widget_btn_listen">Escucha</string>
+    <string name="widget_btn_hear">Entorno</string>
+    <string name="widget_status_on">ON</string>
+    <string name="widget_status_off">OFF</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_step_format">%1$02d / %2$02d</string>
+    <string name="onboarding_skip">Omitir</string>
+    <string name="onboarding_back">Atrás</string>
+    <string name="onboarding_next">Continuar</string>
+    <string name="onboarding_finish">Empezar</string>
+    <string name="onboarding_welcome_title">Escucha lo importante con auriculares</string>
+    <string name="onboarding_welcome_desc">Detecta cláxones, sirenas, timbres y voces en tu teléfono. El audio nunca sale del dispositivo.</string>
+    <string name="onboarding_profile_prompt">ELIGE TU PERFIL INICIAL</string>
+    <string name="onboarding_perm_title">Permite micrófono y avisos</string>
+    <string name="onboarding_perm_desc">El micrófono detecta sonidos y las notificaciones te avisan con la pantalla apagada.</string>
+    <string name="onboarding_perm_mic_title">Micrófono</string>
+    <string name="onboarding_perm_mic_desc">Necesario para detectar y oír el entorno</string>
+    <string name="onboarding_perm_notif_title">Notificaciones</string>
+    <string name="onboarding_perm_notif_desc">Muestra avisos y estado de escucha</string>
+    <string name="onboarding_perm_granted">ACTIVO</string>
+    <string name="onboarding_perm_needed">REQUERIDO</string>
+    <string name="onboarding_perm_recommended">SUGERIDO</string>
+    <string name="onboarding_perm_grant_cta">Dar permisos</string>
+    <string name="onboarding_battery_title">Escucha continua sin cortes</string>
+    <string name="onboarding_battery_desc">Algunos teléfonos cierran apps en segundo plano. Sin restricciones evita pausas inesperadas.</string>
+    <string name="onboarding_battery_skip">Ahora no</string>
+
+    <!-- Per-Category Sensitivity & History Upgrades -->
+    <string name="bias_strict">Calma</string>
+    <string name="bias_normal">Normal</string>
+    <string name="bias_sensitive">Sensible</string>
+    <string name="sensitivity_fine_tune_title">Ajuste por categoría</string>
+    <string name="sensitivity_fine_tune_custom_count">%1$d ajust.</string>
+    <string name="sensitivity_fine_tune_default">Todos normal</string>
+    <string name="action_reset">Restablecer</string>
+    <string name="history_hide_tests">Solo reales</string>
+    <string name="history_last_24h_format">24h: %1$d</string>
+    <string name="action_delete_record">Borrar registro</string>
+
+    <!-- Quiet Hours & Smart Automation -->
+    <string name="section_automation">AUTOMATIZACIÓN</string>
+    <string name="quiet_hours_title">Horas de silencio</string>
+    <string name="quiet_hours_desc">Pausa la escucha en este horario</string>
+    <string name="quiet_hours_start">INICIO</string>
+    <string name="quiet_hours_end">FIN</string>
+    <string name="quiet_hours_active_now">Activo ahora</string>
+    <string name="headset_prompt_title">Aviso al conectar auriculares</string>
+    <string name="headset_prompt_desc">Muestra un aviso rápido al conectar auriculares</string>
+    <string name="radar_headline_quiet">Horario silencioso</string>
+    <string name="notif_monitor_title_quiet">En pausa (silencio)</string>
+    <string name="notif_monitor_subtitle_quiet">Se reanuda al terminar el horario</string>
+    <string name="tile_subtitle_quiet">Silencio</string>
+    <string name="notification_channel_prompt_name">Inicio rápido</string>
+    <string name="notification_channel_prompt_desc">Visible al conectar auriculares con HearThru apagado</string>
+    <string name="notif_headset_prompt_title">Auriculares conectados</string>
+    <string name="notif_headset_prompt_body">Toca para escuchar con %1$s</string>
+    <string name="action_start_listening">Iniciar</string>
+
+    <!-- About & Privacy -->
+    <string name="section_about_privacy">INFO Y PRIVACIDAD</string>
+    <string name="about_version_format">Versión %1$s</string>
+    <string name="privacy_point_offline">Todo el análisis corre en local sin conexión a la nube</string>
+    <string name="privacy_point_no_recording">El audio se analiza al vuelo y nunca se guarda</string>
+    <string name="privacy_point_no_internet">No requiere permiso de Internet</string>
+    <string name="action_replay_onboarding">Repetir guía inicial</string>
+    <string name="about_engine_tag">IA LOCAL</string>
+    <string name="about_privacy_badge">SIN RED</string>
+
+    <!-- Quick Snooze -->
+    <string name="snooze_label">Posponer</string>
+    <string name="snooze_15m">15m</string>
+    <string name="snooze_30m">30m</string>
+    <string name="snooze_1h">1h</string>
+    <string name="snooze_active_format">Pausado • %1$s</string>
+    <string name="action_resume_snooze">Reanudar</string>
+    <string name="action_snooze_30m">Pausar 30m</string>
+    <string name="radar_headline_snoozed">Pausado</string>
+    <string name="notif_monitor_title_snoozed">Escucha pausada</string>
+    <string name="notif_monitor_subtitle_snoozed">Se reanuda al terminar el tiempo</string>
+    <string name="tile_subtitle_snoozed">Pausado</string>
+
+    <!-- Smart Media Ducking -->
+    <string name="media_duck_value">BAJAR</string>
+    <string name="media_duck_label">Atenuar</string>
+
+    <!-- Flash Alert & History Export -->
+    <string name="output_flash_title">Aviso con flash</string>
+    <string name="output_flash_subtitle">Parpadea el LED en alertas urgentes</string>
+    <string name="action_share">Compartir</string>
+    <string name="history_export_subject">Historial de HearThru</string>
+    <string name="history_share_chooser">Compartir historial</string>
+</resources>

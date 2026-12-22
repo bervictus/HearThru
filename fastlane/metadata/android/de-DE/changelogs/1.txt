@@ -1,0 +1,8 @@
+Erste Veröffentlichung:
+- 8 Offline-Geräuschkategorien und 4 Umgebungsprofile
+- Live-Pass-Through (1.0x / 1.5x / 2.0x)
+- Intelligente Mediensteuerung (Pause und Absenken)
+- Kategorieweise Empfindlichkeit, Ruhezeiten und Schlummerfunktion
+- Startbildschirm-Widget und Schnelleinstellungs-Kacheln
+- 5 Sprachen (EN, TR, DE, FR, ES)
+- 100 % lokale Verarbeitung ohne Tracking
