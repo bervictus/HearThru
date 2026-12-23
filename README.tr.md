@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="play_store/feature_graphic_1024x500.png" alt="HearThru Banner" width="100%" />
+  <img src="fastlane/metadata/android/en-US/images/featureGraphic.png" alt="HearThru Banner" width="100%" />
 </p>
 
 <h1 align="center">HearThru</h1>
@@ -12,8 +12,7 @@
 <p align="center">
   <a href="README.md">English README</a> &middot;
   <a href="https://github.com/bervictus/HearThru/releases/latest">Son Sürüm</a> &middot;
-  <a href="https://bervictus.github.io/HearThru/privacy-policy.html">Gizlilik Politikası</a> &middot;
-  <a href="GITHUB_RELEASE_GUIDE.md">Yayınlama Rehberi</a>
+  <a href="https://bervictus.github.io/HearThru/privacy-policy.html">Gizlilik Politikası</a>
 </p>
 
 <p align="center">
@@ -127,7 +126,7 @@ Kendi anahtarınla imzalamak için `keystore.properties.example` dosyasını `ke
 
 HearThru ücretsiz ve açık kaynaklıdır. Hata bildirimi, özellik önerisi ve çeviri katkıları için [CONTRIBUTING.md](CONTRIBUTING.md) ve [SECURITY.md](SECURITY.md) dosyalarına göz atabilirsin.
 
-Uygulama işine yaradıysa geliştirmeyi gönüllü olarak [GitHub Sponsors](https://github.com/sponsors/bervictus) üzerinden destekleyebilirsin. Uygulamanın kendisi her zaman reklamsız ve takipçisiz kalacaktır.
+Uygulama her zaman reklamsız ve takipçisiz kalacaktır.
 
 ## Lisans
 

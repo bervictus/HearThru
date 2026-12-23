@@ -23,4 +23,4 @@ Hızlı erişim
 Ana ekran widget'ı (2x2 ve 4x2), iki Hızlı Ayarlar kutucuğu (Dinleme ve Çevreyi Duy), uyarı geçmişi ve CSV dışa aktarma.
 
 Gizlilik:
-HearThru v1.0.0 tamamen ücretsiz, reklamsız ve internetsiz çalışır. INTERNET izni istemez. Tüm ayarların ve son 50 uyarı kaydı yalnızca telefonunda tutulur.
+HearThru tamamen ücretsiz, reklamsız ve internetsiz çalışır. INTERNET izni istemez. Tüm ayarların ve son 50 uyarı kaydı yalnızca telefonunda tutulur.

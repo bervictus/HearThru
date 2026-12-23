@@ -23,4 +23,4 @@ Schnellzugriff
 Startbildschirm-Widget (2x2 und 4x2), zwei Schnelleinstellungs-Kacheln, Alarmverlauf und CSV-Export.
 
 Datenschutz:
-HearThru v1.0.0 ist kostenlos, werbefrei und arbeitet ohne INTERNET-Berechtigung. Alle Einstellungen und die letzten 50 Einträge bleiben auf deinem Gerät.
+HearThru ist kostenlos, werbefrei und arbeitet ohne INTERNET-Berechtigung. Alle Einstellungen und die letzten 50 Einträge bleiben auf deinem Gerät.

@@ -23,4 +23,4 @@ Accès rapide
 Widget d'écran d'accueil (2x2 et 4x2), deux tuiles de paramètres rapides, historique des alertes et export CSV.
 
 Confidentialité :
-HearThru v1.0.0 est gratuit, sans publicité et 100 % hors ligne sans autorisation INTERNET. Vos préférences et les 50 dernières alertes restent sur votre téléphone.
+HearThru est gratuit, sans publicité et 100 % hors ligne sans autorisation INTERNET. Vos préférences et les 50 dernières alertes restent sur votre téléphone.

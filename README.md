@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="play_store/feature_graphic_1024x500.png" alt="HearThru Banner" width="100%" />
+  <img src="fastlane/metadata/android/en-US/images/featureGraphic.png" alt="HearThru Banner" width="100%" />
 </p>
 
 <h1 align="center">HearThru</h1>
@@ -12,8 +12,7 @@
 <p align="center">
   <a href="README.tr.md">Türkçe README</a> &middot;
   <a href="https://github.com/bervictus/HearThru/releases/latest">Latest Release</a> &middot;
-  <a href="https://bervictus.github.io/HearThru/privacy-policy.html">Privacy Policy</a> &middot;
-  <a href="GITHUB_RELEASE_GUIDE.md">Release Guide (TR)</a>
+  <a href="https://bervictus.github.io/HearThru/privacy-policy.html">Privacy Policy</a>
 </p>
 
 <p align="center">
@@ -127,7 +126,7 @@ To sign release builds with your own key, copy `keystore.properties.example` to 
 
 HearThru is free and open-source. Contributions, bug reports, and translation improvements are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
-If HearThru helps you stay safe and aware, you can voluntarily support development via [GitHub Sponsors](https://github.com/sponsors/bervictus). The app itself will always remain free of ads and trackers.
+The app itself will always remain free of ads and trackers.
 
 ## License
 

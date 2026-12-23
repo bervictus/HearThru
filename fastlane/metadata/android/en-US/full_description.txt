@@ -23,4 +23,4 @@ Quick controls
 Includes a responsive home-screen widget (2x2 and 4x2), two Quick Settings tiles (Monitoring and Hear Around), searchable alert history, and CSV export.
 
 Privacy first:
-HearThru v1.0.0 is free, ad-free, and fully offline with no INTERNET permission. Your preferences and the latest 50 alert entries stay strictly on your phone.
+HearThru is free, ad-free, and fully offline with no INTERNET permission. Your preferences and the latest 50 alert entries stay strictly on your phone.
